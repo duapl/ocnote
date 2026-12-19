@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>트위터 타래 저장 버튼 · 자캐 노트</title>
+<style>
+:root{color-scheme:light}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f6f7f9;color:#111;margin:0;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:18px;margin:34px 0 10px}
+.mute{color:#667085}
+.card{background:#fff;border:1px solid #e4e7ec;border-radius:16px;padding:20px 22px;margin-top:16px}
+.bm{display:inline-block;background:#111;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px;cursor:grab;user-select:none}
+.bm[aria-disabled=true]{opacity:.4;pointer-events:none}
+ol{padding-left:22px;margin:8px 0}li{margin:6px 0}
+button{font:600 14px inherit;font-family:inherit;padding:9px 14px;border-radius:10px;border:1px solid #d0d5dd;background:#fff;cursor:pointer}
+textarea{width:100%;box-sizing:border-box;height:90px;font:12px ui-monospace,Menlo,monospace;border:1px solid #d0d5dd;border-radius:10px;padding:8px;margin-top:8px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+a{color:#3d5af1}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">← 자캐 노트로 돌아가기</a></p>
+  <h1>트위터 타래 저장 버튼</h1>
+  <p class="mute">트위터(X)에서 대화를 열고 이 버튼을 누르면, 스크롤하는 동안 나오는 트윗을 모아 두었다가 고른 것만 HTML 파일로 저장해요. 긴 타래도 끝까지 내리면 다 담겨요. 컴퓨터 브라우저(Chrome, Edge, Safari, Firefox)용이에요.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">1. 버튼 설치하기 (처음 한 번만)</h2>
+    <ol>
+      <li>즐겨찾기(북마크) 막대가 안 보이면 <b>Ctrl+Shift+B</b> (맥은 <b>⌘+Shift+B</b>)를 눌러 켜 주세요.</li>
+      <li>아래 검은 버튼을 마우스로 끌어서 즐겨찾기 막대에 놓아 주세요.</li>
+    </ol>
+    <div class="row" style="margin-top:12px">
+      <a class="bm" id="bm" href="#" aria-disabled="true" title="즐겨찾기 막대로 끌어다 놓으세요">타래 저장</a>
+      <span class="mute" id="bmMsg">준비 중…</span>
+    </div>
+    <details style="margin-top:14px">
+      <summary>끌어다 놓기가 안 되면</summary>
+      <ol>
+        <li>아래 <b>코드 복사</b>를 눌러요.</li>
+        <li>아무 페이지나 즐겨찾기에 추가한 뒤, 그 즐겨찾기를 <b>편집</b>해요.</li>
+        <li>이름은 “타래 저장”, 주소(URL) 칸은 지우고 복사한 코드를 붙여넣어 저장해요.</li>
+      </ol>
+      <button type="button" id="copy">코드 복사</button>
+      <textarea id="code" readonly aria-label="북마클릿 코드"></textarea>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">2. 타래 저장하기</h2>
+    <ol>
+      <li>트위터에서 저장하고 싶은 대화(트윗)를 눌러 열어요. 대화 맨 위로 올라가 주세요.</li>
+      <li>즐겨찾기 막대의 <b>타래 저장</b>을 누르면 오른쪽 아래에 작은 창이 떠요.</li>
+      <li>직접 스크롤하거나 <b>자동 스크롤</b>을 눌러 끝까지 내려요. 숫자가 늘어나면 잘 모이고 있는 거예요.<br>
+        <span class="mute">“답글 더 보기”, “추가 답글 표시”처럼 접힌 부분은 직접 눌러 펼쳐 주세요.</span></li>
+      <li><b>다 모았어요</b>를 누르고 저장할 트윗만 체크해요. 한 칸을 누른 뒤 Shift를 누른 채 다른 칸을 누르면 그 사이를 한 번에 고를 수 있어요.</li>
+      <li><b>HTML로 저장</b>을 누르면 파일이 내려받아져요.</li>
+      <li>자캐 노트 → <b>타래</b> 탭 → <b>+ 타래 가져오기</b>에서 그 파일을 고르면 끝!</li>
+    </ol>
+    <p class="mute" style="margin-bottom:0">캐릭터 편집에서 “커뮤 계정”(@아이디)을 적어두면 누구 트윗인지 자동으로 연결돼요. 모은 내용은 내 컴퓨터에만 저장되고 어디로도 보내지 않아요.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">잘 안 될 때</h2>
+    <ul>
+      <li><b>숫자가 안 늘어나요:</b> 트윗 하나를 눌러 연 “대화 화면”에서 실행해 주세요. 그래도 안 되면 트위터 화면 구조가 바뀐 것일 수 있어요.</li>
+      <li><b>긴 트윗이 잘렸어요:</b> 저장 화면에 주황색 안내가 붙은 트윗은 일부만 보였던 거예요. 그 트윗을 열어 한 번 보여준 뒤 다시 모으면 전체가 저장돼요.</li>
+      <li><b>휴대폰:</b> 휴대폰 브라우저는 북마클릿 실행이 번거로워서 컴퓨터를 추천해요.</li>
+    </ul>
+  </div>
+</main>
+<script>
+fetch('grab.js', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(src => {
+  const url = 'javascript:' + encodeURIComponent(src.replace(/^\/\*[\s\S]*?\*\/\s*/, '').trim());
+  const a = document.getElementById('bm');
+  a.href = url; a.setAttribute('aria-disabled', 'false');
+  a.addEventListener('click', e => { e.preventDefault(); alert('여기서 누르는 게 아니라, 즐겨찾기 막대로 끌어다 놓아 주세요. 그다음 트위터에서 눌러요.'); });
+  document.getElementById('bmMsg').textContent = '← 즐겨찾기 막대로 끌어다 놓기';
+  document.getElementById('code').value = url;
+}).catch(() => { document.getElementById('bmMsg').textContent = '버튼을 불러오지 못했어요. 새로고침해 주세요.'; });
+document.getElementById('copy').onclick = async () => {
+  const t = document.getElementById('code');
+  try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand('copy'); }
+  document.getElementById('copy').textContent = '복사했어요';
+};
+</script>
+</body>
+</html>

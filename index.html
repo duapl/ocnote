@@ -340,6 +340,7 @@ dialog form{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:c
   .side{border-left:0;border-top:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tlink{align-self:center;font-size:14px;font-weight:600;color:var(--acc);text-decoration:none}.tlink:hover{text-decoration:underline}
 </style>
 <script src="firebase-config.js"></script>
 <script type="module">
@@ -402,6 +403,7 @@ try {
     <div class="bar">
       <input type="search" id="tq" placeholder="타래 제목, 내용 검색" aria-label="타래 검색">
       <select id="tchar" aria-label="캐릭터로 거르기"></select>
+      <a class="tlink" href="bookmarklet.html" target="_blank" rel="noopener">트위터에서 타래 저장하는 법 ↗</a>
     </div>
     <div class="tgrid"><div id="tlist"></div><div id="tview"></div></div>
     <input type="file" id="tfile" accept=".html,.htm,text/html" multiple hidden>
