@@ -528,7 +528,7 @@ const CF = [
   ['full','전신 이미지','image'],
   ['acct','커뮤 계정','text','@아이디. 타래를 가져오면 이 계정의 글이 이 캐릭터로 자동 연결돼요']
 ];
-const RF = [['from','누가','char'],['to','누구에게','char'],['type','관계 종류','reltype'],['label','한 줄 설명','text','예: 소꿉친구, 몰래 짝사랑 중'],['memo','메모','area']];
+const RF = [['from','누가','char'],['to','누구에게','char'],['type','관계 종류','reltype'],['mutual','서로 이어진 관계 (쌍둥이처럼 방향 없이 선으로만 이어요)','check'],['label','한 줄 설명','text','예: 소꿉친구, 몰래 짝사랑 중'],['memo','메모','area']];
 
 let mode = 'loading', col = null, items = new Map(), assets = null;
 let pcur = '';
@@ -740,7 +740,7 @@ function renderChars() {
       ${fullSrc ? '</div></div>' : ''}</div>
       <aside class="side">
         <h3>관계 ${rels.length}</h3>
-        <div class="rl">${rels.map(r => { const o = charById(r.from === c.id ? r.to : r.from); if (!o) return ''; return `<button type="button" data-edit="${esc(r.id)}">${av(o, 32)}<span>${r.from === c.id ? '→' : '←'} ${esc(o.name)}<small><span style="color:${relColor(r.type)};font-weight:700">${esc(r.type)}</span>${r.label ? ' · ' + esc(r.label) : ''}</small></span></button>`; }).join('') || '<p class="mute" style="margin:0">아직 관계가 없어요.</p>'}</div>
+        <div class="rl">${rels.map(r => { const o = charById(r.from === c.id ? r.to : r.from); if (!o) return ''; return `<button type="button" data-edit="${esc(r.id)}">${av(o, 32)}<span>${r.mutual ? '↔' : r.from === c.id ? '→' : '←'} ${esc(o.name)}<small><span style="color:${relColor(r.type)};font-weight:700">${esc(r.type)}</span>${r.label ? ' · ' + esc(r.label) : ''}</small></span></button>`; }).join('') || '<p class="mute" style="margin:0">아직 관계가 없어요.</p>'}</div>
         <button type="button" class="sm" data-act="addRelFrom">+ 관계 추가</button>
         <h3>다가오는 일정 ${cEv.length}</h3>
         ${cEv.length ? `<div class="ue">${cEv.slice(0, 4).map(e => `<button type="button" data-goev="${esc(e.id)}" style="--e:${evColor(e.cat)}"><b class="dd">${dLabel(e)}</b><span>${esc(e.title || '이름 없는 일정')}</span><small>${esc(e.cat || '기타')} · ${fmtDay(e.date)}${e.time ? ' ' + esc(e.time) : ''}</small></button>`).join('')}</div>${cEv.length > 4 ? `<p class="mute" style="margin:0;font-size:14px">외 ${cEv.length - 4}개</p>` : ''}` : '<p class="mute" style="margin:0">이 캐릭터의 남은 일정이 없어요.</p>'}
@@ -767,7 +767,7 @@ function renderRels() {
   $('rcards').innerHTML = cs.length < 2
     ? '<p class="mute">관계도를 그리려면 캐릭터가 두 명 이상 필요해요. 캐릭터 탭에서 상대 캐릭터도 등록해주세요.</p>'
     : rels.map(r => { const a = charById(r.from), b = charById(r.to); return `<div class="rc">
-      <div class="who">${av(a, 28)}${esc(a.name)} <span class="mute">→</span> ${av(b, 28)}${esc(b.name)}</div>
+      <div class="who">${av(a, 28)}${esc(a.name)} <span class="mute">${r.mutual ? '↔' : '→'}</span> ${av(b, 28)}${esc(b.name)}</div>
       <div class="chips"><span class="tp" style="background:${relColor(r.type)}">${esc(r.type)}</span>${phChip(r)}${r.label ? `<span>${esc(r.label)}</span>` : ''}</div>
       ${r.memo ? `<p>${esc(r.memo)}</p>` : ''}
       <div><button type="button" class="sm" data-edit="${esc(r.id)}">편집</button></div></div>`; }).join('') || '<p class="mute">아직 등록된 관계가 없어요. “관계 추가”로 시작해보세요.</p>';
@@ -811,7 +811,7 @@ function draw() {
     const za = zone.get(r.from), zb = zone.get(r.to); let ta = 0, tb = 1;
     while (ta < .45 && inZ(za, ...B(ta))) ta += .005;
     while (tb > .55 && inZ(zb, ...B(tb))) tb -= .005;
-    tb -= 4 / Math.max(len, 1);
+    if (!r.mutual) tb -= 4 / Math.max(len, 1);
     const [sx, sy] = B(ta), [ex, ey] = B(tb);
     const cx2 = (1 - ta) * (1 - tb) * x1 + (ta * (1 - tb) + tb * (1 - ta)) * qx + ta * tb * x2, cy2 = (1 - ta) * (1 - tb) * y1 + (ta * (1 - tb) + tb * (1 - ta)) * qy + ta * tb * y2;
     const col = relColor(r.type), t0 = r.label || r.type, t = t0.length > 12 ? t0.slice(0, 12) + '…' : t0;
@@ -821,7 +821,7 @@ function draw() {
     for (const tt of [.5, .4, .6, .32, .68, .25, .75]) { [lx, ly] = at(tt); b = [lx - w, ly - 9, lx + w, ly + 9]; if (!hit(b)) break; }
     if (hit(b)) { [lx, ly] = at(.5); for (let i = 1; i < 12 && hit(b); i++) { const d = Math.ceil(i / 2) * 18 * (i % 2 ? 1 : -1); b = [lx - w, ly + d - 9, lx + w, ly + d + 9]; if (!hit(b)) ly += d; } b = [lx - w, ly - 9, lx + w, ly + 9]; }
     boxes.push(b);
-    return `<path d="M${sx},${sy} Q${cx2},${cy2} ${ex},${ey}" fill="none" stroke="${col}" stroke-width="2.5" marker-end="url(#ar-${REL.findIndex(x => x[1] === col)})"/>
+    return `<path d="M${sx},${sy} Q${cx2},${cy2} ${ex},${ey}" fill="none" stroke="${col}" stroke-width="2.5"${r.mutual ? '' : ` marker-end="url(#ar-${REL.findIndex(x => x[1] === col)})"`}/>
       <text class="lbl" x="${lx}" y="${ly + 4}" text-anchor="middle" fill="${col}" font-weight="700">${esc(t)}</text>`;
   }).join('');
   const marks = REL.map((r, i) => `<marker id="ar-${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${r[1]}"/></marker>`).join('');
