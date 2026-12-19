@@ -211,7 +211,7 @@ main{padding-block:28px 72px}
 .mvbox select{background:var(--card)}
 
 /* notes */
-.top2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:8px}
+.top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px;align-items:start;margin-bottom:8px}
 .top2.one{grid-template-columns:minmax(0,1fr)}
 .top2 .ngrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .rhd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
@@ -435,7 +435,6 @@ try {
       <select id="lchar" aria-label="캐릭터로 거르기"></select>
       <div class="chips" id="ntype"></div>
     </div>
-    <div class="top2" id="top2">
       <section class="nsec" id="relSec">
         <div class="rhd"><h2>관계도 <small id="relN"></small></h2><button type="button" class="sm" id="relAdd">+ 관계 추가</button></div>
         <div class="gbox">
@@ -445,9 +444,10 @@ try {
         <p class="mute hint">캐릭터를 누르면 그 캐릭터 중심으로 보고, 아래 목록도 그 캐릭터 것만 남아요.</p>
         <details id="relList"><summary id="relS">관계 목록</summary><div class="rcards" id="rcards"></div></details>
       </section>
+    <div class="top2" id="top2">
       <div id="promBox"></div>
+      <div id="notes"></div>
     </div>
-    <div id="notes"></div>
   </section>
 </main>
 
@@ -777,7 +777,8 @@ function renderRels() {
 function draw() {
   const svg = $('graph'); if (view !== 'notes' || $('relSec').classList.contains('hide')) return;
   const W = svg.clientWidth || 600, cs = chars();
-  const H = Math.round(Math.min(560, Math.max(340, W * .7)));
+  const nN = center ? 1 + all('rel').filter(r => r.from === center || r.to === center).length : cs.length;
+  const H = Math.round(Math.min(Math.max(380, 300 + nN * 22), 880, Math.max(380, W * (W < 600 ? 2.3 : 1.1))));
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
   const allRels = all('rel').filter(r => charById(r.from) && charById(r.to) && inPh(r));
   let nodes;
@@ -786,10 +787,11 @@ function draw() {
     nodes = cs.filter(c => ids.has(c.id));
   } else nodes = cs;
   if (!nodes.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="var(--mute)">캐릭터를 추가하면 관계도가 그려져요</text>`; return; }
-  const pos = new Map(), cx = W / 2, cy = H / 2, R = Math.min(W / 2 - 70, H / 2 - 56);
+  const pos = new Map(), cx = W / 2, cy = H / 2, Rx = Math.max(40, W / 2 - (W < 600 ? 46 : 90)), Ry = Math.max(40, H / 2 - 60);
   const ring = center ? nodes.filter(n => n.id !== center) : nodes;
   if (center) pos.set(center, [cx, cy]);
-  ring.forEach((n, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / Math.max(ring.length, 1); pos.set(n.id, ring.length === 1 && !center ? [cx, cy] : [cx + R * Math.cos(a), cy + R * Math.sin(a)]); });
+  const arcA = (() => { const S = 720, cum = [0]; for (let k = 1; k <= S; k++) { const a0 = -Math.PI / 2 + (k - 1) * 2 * Math.PI / S, a1 = a0 + 2 * Math.PI / S; cum.push(cum[k - 1] + Math.hypot(Rx * (Math.cos(a1) - Math.cos(a0)), Ry * (Math.sin(a1) - Math.sin(a0)))); } const L = cum[S]; return i => { const t = i * L / Math.max(ring.length, 1); let k = 0; while (k < S && cum[k + 1] < t) k++; return -Math.PI / 2 + k * 2 * Math.PI / S; }; })();
+  ring.forEach((n, i) => { const a = arcA(i); pos.set(n.id, ring.length === 1 && !center ? [cx, cy] : [cx + Rx * Math.cos(a), cy + Ry * Math.sin(a)]); });
   const shown = allRels.filter(r => pos.has(r.from) && pos.has(r.to));
   const nr = W < 480 ? 20 : 26;
   const grp = new Map(); shown.forEach(r => { const k = [r.from, r.to].sort().join('|'); grp.has(k) || grp.set(k, []); grp.get(k).push(r); });
@@ -827,7 +829,7 @@ function draw() {
     return `<g class="n" data-node="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.name)} 중심으로 보기">
       <circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="var(--card)" stroke-width="3"/>
       ${imgSrc(cv(n).img) ? `<clipPath id="cp-${i}"><circle cx="${x}" cy="${y}" r="${r - 2}"/></clipPath><image href="${esc(imgSrc(cv(n).img))}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" preserveAspectRatio="xMidYMin slice" clip-path="url(#cp-${i})"/>` : `<text x="${x}" y="${y + r * .36}" text-anchor="middle" fill="${onColor(c)}" font-size="${Math.round(r * .9)}" font-weight="800">${ini(n.name)}</text>`}
-      <text class="lbl" x="${x}" y="${y + r + 18}" text-anchor="middle" fill="var(--ink)" font-weight="${big ? 800 : 500}">${esc(n.name)}</text></g>`; }).join('');
+      <text class="lbl" x="${x}" y="${y + r + 18}" text-anchor="middle" fill="var(--ink)" font-weight="${big ? 800 : 500}">${esc(W < 600 && nodes.length > 8 && !big ? String(n.name).split(/\s+/)[0] : n.name)}</text></g>`; }).join('');
   svg.innerHTML = `<defs>${marks}</defs>${edges}${ns}`;
 }
 
@@ -865,7 +867,7 @@ function renderNotes() {
   const cnt = t => notes.filter(n => n.type === t).length;
   const showRel = !ntype || ntype === '관계', showProm = !ntype || ntype === '약속';
   $('relSec').classList.toggle('hide', !showRel); $('promBox').classList.toggle('hide', !showProm);
-  $('top2').classList.toggle('one', !(showRel && showProm));
+  $('top2').classList.toggle('one', !showProm || !!ntype);
   $('addBtn').textContent = ntype === '관계' ? '+ 관계 추가' : '+ 기억할 것 추가';
   if (showRel) renderRels();
   $('ntype').innerHTML = [['', '전체', notes.length + all('rel').filter(inPh).length], ['관계', '관계', all('rel').filter(inPh).length], ...NT.map(x => [x[0], x[0], cnt(x[0])])].map(x => `<button type="button" data-nt="${x[0]}" aria-pressed="${x[0] === ntype}">${x[1]} <span class="mute">${x[2]}</span></button>`).join('');
