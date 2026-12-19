@@ -740,7 +740,7 @@ function renderChars() {
   const stbar = ps.length ? `<div class="stbar"><label class="nowsel"><span>지금 시기</span><select id="curSel" aria-label="커뮤니티의 지금 시기">${ps.map(p => `<option value="${esc(p.id)}"${p.id === now ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label><span class="sep"></span><div class="vw"><span>보기</span><div class="seg">${ps.map(p => `<button type="button" data-phase="${esc(p.id === now ? '' : p.id)}" aria-pressed="${p.id === viewing}" class="${!Object.keys(nonEmpty(c0.st?.[p.id])).length ? 'nd' : ''}">${esc(p.name)}${p.id === now ? '<i class="now">지금</i>' : ''}</button>`).join('')}</div></div><label class="ck" style="min-height:38px;font-size:14px;color:var(--mute)"><input type="checkbox" id="prevT"${showPrev ? ' checked' : ''}> 성장 이전 내용 보기</label>${shown && !Object.keys(nonEmpty(c0.st?.[shown])).length ? `<small>${esc(phName(shown))}에 아직 작성한 내용이 없어요.${showPrev ? ' 이전 내용을 흐리게 보여줘요.' : ''}</small>` : ''}</div>`
     : `<div class="stbar"><small>성장 단계를 만들면 1부·2부처럼 단계별로 설정을 나눠 볼 수 있어요.</small><button type="button" class="link" data-act="phases">성장 단계 만들기</button></div>`;
   const F = (label, k, cls) => { const f = fld(c0, k); return [label, f.v, cls, f.prev]; }, keep = x => x[1] && (!x[3] || showPrev);
-  const kv = [F('나이', 'age'), ['성별', c.gender], F('키·체격', 'height'), F('종족·소속', 'species'), F('테마곡', 'theme'), ['오너', c.mine ? '' : c.owner]].filter(keep);
+  const kv = [F('나이', 'age'), ['성별', c.gender], F('키·체격', 'height'), F('종족·소속', 'species'), F('테마곡', 'theme'), ['오너', c.mine ? '' : c.owner]].filter(keep).sort((a, b) => (a[0] === '테마곡' && !!ytId(a[1])) - (b[0] === '테마곡' && !!ytId(b[1])));
   const secs = [F('외관', 'look'), F('성격', 'personality'), ...(c0.mine ? [F('말투·대사 예시', 'speech', 'q')] : []), ['과거사·설정', bsOf(c0)], ...(c0.mine ? [F('비밀 설정', 'secret', 'spoil')] : []), F('메모', 'memo')].filter(keep);
   const fSp = fld(c0, 'species'), fTg = fld(c0, 'tags'), tags = fTg.prev && !showPrev ? [] : splitTags(fTg.v);
   const pvTag = x => x ? ` <em class="pvt">${esc(x)}</em>` : '';
@@ -1345,7 +1345,7 @@ const linkify = v => { let out = '', i = 0; for (const m of String(v).matchAll(U
 function themeDd(v) {
   const id = ytId(v); if (!id) return linkify(v);
   const label = String(v).replace(URLRE, '').replace(/\s+/g, ' ').trim();
-  return `<div class="yt"><button type="button" class="ytp" data-yt="${id}" aria-label="테마곡 재생"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button><div class="ytx"><b>${esc(label || '테마곡')}</b><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTube에서 열기 ↗</a></div></div>`;
+  return `<div class="yt"><button type="button" class="ytp" data-yt="${id}" aria-label="테마곡 재생"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button><div class="ytx">${label ? `<b>${esc(label)}</b>` : ''}<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTube에서 열기 ↗</a></div></div>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-yt]'); if (!b) return;
