@@ -492,6 +492,7 @@ try {
   <p>로그인하면 휴대폰·컴퓨터 어디서 열어도 내 기록이 그대로 보여요. 내 기록은 나만 볼 수 있어요.</p>
   <button type="button" id="gBtn" class="pri">Google 계정으로 로그인</button>
   <p class="mute" id="loginMsg" style="font-size:13px"></p>
+  <p id="loginWarn" class="hide" style="font-size:13px;background:#fff4e5;color:#8a4b00;border-radius:10px;padding:10px 12px;margin:0"></p>
   <div class="acts"><button type="button" id="loginNo">로그인 없이 쓰기</button></div>
 </form></dialog>
 <dialog id="zoom" aria-label="전신 이미지" onclick="this.close()"><img alt=""></dialog>
@@ -615,9 +616,19 @@ window.fbInit = api => {
   clearTimeout(fbTimer);
   if (!api) { useLocal(api === null ? 'Firebase 설정 전이라 이 브라우저에만 저장 중이에요.' : '로그인 서버에 연결하지 못했어요. 이 브라우저에만 저장 중이에요.'); return; }
   fb = api; $('authBtn').classList.remove('hide');
+  storeCheck().then(w => { if (w) { $('loginWarn').textContent = w; $('loginWarn').classList.remove('hide'); } });
   fb.A.getRedirectResult?.(fb.auth).catch(e => loginErr(e));
   fb.A.onAuthStateChanged(fb.auth, u => onUser(u));
 };
+async function storeCheck() {
+  const ua = navigator.userAgent;
+  if (/KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER\(inapp|everytimeApp|DaumApps|Twitter/i.test(ua)) return '앱 안에서 열린 브라우저예요. 로그인이 풀리거나 안 될 수 있어요. 오른쪽 위 메뉴에서 “다른 브라우저로 열기”(Safari·Chrome)를 눌러 주세요.';
+  let ok = true;
+  try { localStorage.setItem('ocnote.t', '1'); localStorage.removeItem('ocnote.t'); } catch { ok = false; }
+  if (ok && window.indexedDB) ok = await new Promise(r => { try { const q = indexedDB.open('ocnote-t'); q.onsuccess = () => { q.result.close(); r(true); }; q.onerror = () => r(false); setTimeout(() => r(true), 1500); } catch { r(false); } });
+  if (!ok) return '이 브라우저가 사이트 데이터 저장을 막고 있어서 새로고침하면 로그인이 풀려요. 시크릿(비공개) 창이 아닌 일반 창으로 열거나, 브라우저 설정에서 이 사이트의 쿠키·사이트 데이터를 허용해 주세요.';
+  return '';
+}
 function onUser(u) {
   if (unsub) { unsub(); unsub = null; }
   fbUser = u; items = new Map(); col = null;
