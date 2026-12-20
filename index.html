@@ -432,6 +432,17 @@ button.rchip{border:0;min-height:0}
 .rpm{display:grid;gap:2px;min-width:0}.rpm small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #rB{overflow:auto;padding:8px 22px 12px;display:grid;gap:14px}
 @media(max-width:860px){.rgrid{grid-template-columns:1fr}.rplaces{position:static;display:flex;overflow-x:auto;max-height:none}.rplaces button{flex:none}.rpair{grid-template-columns:1fr auto;gap:8px 12px}.rpm{grid-column:1/-1}.rnum{text-align:right}}
+.calg{grid-template-columns:minmax(0,1fr)}
+.cw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:34px repeat(3,22px) minmax(18px,1fr);column-gap:1px;row-gap:2px;background:var(--line)}
+.cw button{grid-row:1/-1}
+.cw .ev{position:relative;z-index:1;pointer-events:none;margin:0 4px;align-self:center}
+.cw .ev small{font-weight:500;opacity:.8}
+.cw .ev.multi{background:color-mix(in srgb,var(--e) 24%,var(--card))}
+.cw .ev.cl{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.cw .ev.cr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.cw .more{position:relative;z-index:1;pointer-events:none;align-self:center}
+.etw{display:flex;gap:12px;align-items:center}.etw input[type=time]{flex:1}.etw input:disabled{opacity:.45}.etw .ck{min-height:0;white-space:nowrap}
+@media(max-width:600px){.cw{grid-template-rows:30px repeat(3,7px) minmax(12px,1fr);row-gap:2px}.cw .ev{display:block;font-size:0;padding:0;height:5px;margin:0 3px;border-radius:3px}.cw .ev.multi{background:var(--e)}.cw .ev:not(.multi){background:var(--e)}.cw .more{display:block;font-size:10px;padding:0;text-align:center}}
 </style>
 <script src="firebase-config.js"></script>
 <script type="module">
@@ -1251,7 +1262,7 @@ function renderChars() {
         <div class="rl">${rels.map(r => { const o = charById(r.from === c.id ? r.to : r.from); if (!o) return ''; return `<button type="button" data-edit="${esc(r.id)}">${av(o, 32)}<span>${r.mutual ? '↔' : r.from === c.id ? '→' : '←'} ${esc(o.name)}<small><span style="color:${relColor(r.type)};font-weight:700">${esc(r.type)}</span>${r.label ? ' · ' + esc(r.label) : ''}</small></span></button>`; }).join('') || '<p class="mute" style="margin:0">아직 관계가 없어요.</p>'}</div>
         <button type="button" class="sm" data-act="addRelFrom">+ 관계 추가</button>
         <h3>다가오는 일정 ${cEv.length}</h3>
-        ${cEv.length ? `<div class="ue">${cEv.slice(0, 4).map(e => `<button type="button" data-goev="${esc(e.id)}" style="--e:${evColor(e.cat)}"><b class="dd">${dLabel(e)}</b><span>${esc(e.title || '이름 없는 일정')}</span><small>${esc(e.cat || '기타')} · ${fmtDay(e.date)}${e.time ? ' ' + esc(e.time) : ''}</small></button>`).join('')}</div>${cEv.length > 4 ? `<p class="mute" style="margin:0;font-size:14px">외 ${cEv.length - 4}개</p>` : ''}` : '<p class="mute" style="margin:0">이 캐릭터의 남은 일정이 없어요.</p>'}
+        ${cEv.length ? `<div class="ue">${cEv.slice(0, 4).map(e => `<button type="button" data-goev="${esc(e.id)}" style="--e:${evColor(e.cat)}"><b class="dd">${dLabel(e)}</b><span>${esc(e.title || '이름 없는 일정')}</span><small>${esc(e.cat || '기타')} · ${fmtDay(e.date)}${evTime(e) ? ' ' + esc(evTime(e)) : ''}</small></button>`).join('')}</div>${cEv.length > 4 ? `<p class="mute" style="margin:0;font-size:14px">외 ${cEv.length - 4}개</p>` : ''}` : '<p class="mute" style="margin:0">이 캐릭터의 남은 일정이 없어요.</p>'}
         <button type="button" class="sm" data-act="addEvFor">+ 일정 추가</button>
         <h3>기억할 것 ${cNotes.length}</h3>
         ${cKey.length ? `<div class="ue">${cKey.slice(0, 4).map(n => `<button type="button" data-edit="${esc(n.id)}" style="--e:${ntColor(n.type)}"><b class="ty">${esc(n.type)}</b><span>${esc(n.text)}</span><small>${isOpen(n) ? (n.due ? '기한 ' + fmtDay(n.due) : '지켜야 할 약속') : '고정됨'}</small></button>`).join('')}</div>` : `<p class="mute" style="margin:0">${cNotes.length ? '남은 약속이나 고정한 기억은 없어요.' : '이 캐릭터와 관련된 약속·대화가 아직 없어요.'}</p>`}
@@ -1399,6 +1410,7 @@ const parseKey = k => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k || ''); ret
 const WD = '일월화수목금토';
 const okDate = k => !!parseKey(k);
 const evEnd = e => okDate(e.end) && e.end > e.date ? e.end : e.date;
+const evTime = e => { const s = e.time || '', t = e.etime || '', multi = evEnd(e) !== e.date; if (multi) return (s ? s + ' ' : '') + '~ ' + fmtDay(evEnd(e)) + (t ? ' ' + t : ''); return s && t ? `${s} ~ ${t}` : s || (t ? `~ ${t}` : ''); };
 const fmtDay = k => { const d = parseKey(k); return d ? `${d.getMonth() + 1}월 ${d.getDate()}일 (${WD[d.getDay()]})` : ''; };
 function dLabel(e) {
   const t = today();
@@ -1408,7 +1420,7 @@ function dLabel(e) {
 }
 function evItem(e) {
   const col = evColor(e.cat), cs = (e.chars || []).map(charById).filter(Boolean), d = parseKey(e.date), multi = evEnd(e) !== e.date;
-  const meta = [esc(e.cat || '기타'), e.time ? esc(e.time) : '', multi ? '~ ' + fmtDay(evEnd(e)) : ''].filter(Boolean).join(' · ');
+  const meta = [esc(e.cat || '기타'), esc(evTime(e))].filter(Boolean).join(' · ');
   return `<div class="ei${e.done ? ' dn' : ''}" style="--e:${col}">
     <div class="dt"><small>${d.getMonth() + 1}월</small><b>${d.getDate()}</b><small>${WD[d.getDay()]}</small></div>
     <div class="bd">
@@ -1428,13 +1440,22 @@ function renderSched() {
   const start = new Date(calM.getFullYear(), calM.getMonth(), 1 - calM.getDay());
   const last = new Date(calM.getFullYear(), calM.getMonth() + 1, 0);
   const weeks = Math.ceil((calM.getDay() + last.getDate()) / 7);
-  let g = '';
-  for (let i = 0; i < weeks * 7; i++) {
-    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), k = keyOf(d);
-    const on = evs.filter(e => e.date <= k && k <= evEnd(e));
-    g += `<button type="button" data-day="${k}" class="${d.getMonth() !== calM.getMonth() ? 'out' : ''}${k === t ? ' td' : ''}${d.getDay() === 0 ? ' sun' : ''}" aria-pressed="${k === calDay}" aria-label="${fmtDay(k)} 일정 ${on.length}개"><b>${d.getDate()}</b>
-      ${on.slice(0, 3).map(e => `<span class="ev${e.done ? ' dn' : ''}" style="--e:${evColor(e.cat)}">${esc(e.title)}</span>`).join('')}${on.length > 3 ? `<span class="more">+${on.length - 3}</span>` : ''}
-      <span class="dots">${on.slice(0, 4).map(e => `<i style="--e:${evColor(e.cat)}"></i>`).join('')}</span></button>`;
+  const LN = 3; let g = '';
+  for (let w = 0; w < weeks; w++) {
+    const days = [...Array(7)].map((_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + i)), keys = days.map(keyOf), k0 = keys[0], k6 = keys[6];
+    const segs = evs.filter(e => e.date <= k6 && evEnd(e) >= k0).map(e => ({ e, a: e.date < k0 ? 0 : keys.indexOf(e.date), b: evEnd(e) > k6 ? 6 : keys.indexOf(evEnd(e)) }))
+      .sort((x, y) => x.a - y.a || (y.b - y.a) - (x.b - x.a) || String(x.e.time || '').localeCompare(String(y.e.time || '')));
+    const occ = [...Array(LN)].map(() => Array(7).fill(false)), more = Array(7).fill(0), bars = [];
+    for (const s of segs) {
+      const lane = occ.findIndex(row => row.slice(s.a, s.b + 1).every(x => !x));
+      if (lane < 0) { for (let c = s.a; c <= s.b; c++) more[c]++; continue; }
+      for (let c = s.a; c <= s.b; c++) occ[lane][c] = true;
+      const cl = s.e.date < k0, cr = evEnd(s.e) > k6, one = s.e.date === evEnd(s.e);
+      bars.push(`<span class="ev${cl ? ' cl' : ''}${cr ? ' cr' : ''}${one ? '' : ' multi'}${s.e.done ? ' dn' : ''}" style="--e:${evColor(s.e.cat)};grid-column:${s.a + 1}/${s.b + 2};grid-row:${lane + 2}" title="${esc(s.e.title || '')}${evTime(s.e) ? ' · ' + esc(evTime(s.e)) : ''}">${one && s.e.time ? `<small>${esc(s.e.time)}</small> ` : ''}${cl ? '… ' : ''}${esc(s.e.title || '이름 없는 일정')}</span>`);
+    }
+    g += `<div class="cw">${days.map((d, i) => { const k = keys[i], n = evs.filter(e => e.date <= k && k <= evEnd(e)).length;
+      return `<button type="button" data-day="${k}" style="grid-column:${i + 1}" class="${d.getMonth() !== calM.getMonth() ? 'out' : ''}${k === t ? ' td' : ''}${d.getDay() === 0 ? ' sun' : ''}" aria-pressed="${k === calDay}" aria-label="${fmtDay(k)} 일정 ${n}개"><b>${d.getDate()}</b></button>`; }).join('')}
+      ${bars.join('')}${more.map((n, i) => n ? `<span class="more" style="grid-column:${i + 1};grid-row:${LN + 2}">+${n}</span>` : '').join('')}</div>`;
   }
   $('calG').innerHTML = g;
   $('upAll').classList.toggle('hide', !calDay);
@@ -1458,6 +1479,7 @@ const swatches = (cur, key) => `<div class="sw">${SW.map(h => `<button type="but
 function fieldHtml(f, v) {
   const [k, label, type, hint] = f, id = 'f-' + k, h = hint ? ` <small>${hint}</small>` : '';
   if (type === 'image') { const can = mode !== 'loading', fb = k === 'full'; return `<div class="fl"><span>${label}</span><div class="imgpick${fb ? ' tall' : ''}"><span class="av" id="${id}-prev"></span><input type="hidden" id="${id}" value="${esc(v)}">${can ? `<label class="filebtn">이미지 선택<input type="file" data-imgfor="${k}" accept="image/png,image/jpeg,image/webp,image/gif" style="position:absolute;opacity:0;width:1px;height:1px"></label><button type="button" data-imgdel="${k}">지우기</button>${fb ? '' : '<button type="button" id="cropFull" class="hide">전신에서 자르기</button>'}` : ''}<small class="imsg" id="${id}-msg">${can ? (fb ? '세로로 긴 전신 그림을 올려주세요. 프로필에 크게 보여요.' : '큰 그림을 올려도 원하는 부분만 잘라서 쓸 수 있어요.') : '이 화면에서는 이미지를 올릴 수 없어요.'}</small></div></div>`; }
+  if (type === 'etime') { const e24 = v === '24:00'; return `<div class="fl"><span>${label}${h}</span><div class="etw"><input type="time" id="${id}" value="${e24 ? '' : esc(v)}"${e24 ? ' disabled' : ''} aria-label="${label}"><label class="ck"><input type="checkbox" id="f-e24"${e24 ? ' checked' : ''}> 24:00까지</label></div></div>`; }
   if (type === 'check') return `<label class="ck"><input type="checkbox" id="${id}"${v ? ' checked' : ''}> ${label}</label>`;
   if (type === 'area') return `<label class="fl"><span>${label}${h}</span><textarea id="${id}">${esc(v)}</textarea></label>`;
   if (type === 'color') return `<div class="fl"><span>${label} <small>프로필 상단과 관계도에 쓰여요</small></span>${swatches(okColor(v), 'fcol')}<label class="cust">직접 고르기 <input type="color" id="${id}" value="${okColor(v)}"></label></div>`;
@@ -1473,7 +1495,7 @@ function fieldHtml(f, v) {
 const EVC = [['이벤트','#ff6b5b'],['마감','#d63384'],['개인 스토리','#3d5af1'],['정기 일정','#1f9d8b'],['휴식·부재','#8f93a3'],['기타','#e08a1e']];
 const evColor = t => (EVC.find(x => x[0] === t) || EVC[EVC.length - 1])[1];
 const PHF = ['ph','성장 단계','phase','이 단계에서만 보여요. 모든 단계면 항상 보여요'];
-const EF = [['title','일정 이름','text'],['date','시작 날짜','date'],['end','끝나는 날','date','하루짜리면 비워두세요'],['time','시간','time'],['cat','종류','evcat'],['chars','관련 캐릭터','chars'],['ingame','커뮤 안의 시점','text','예: 1학기 3주차, 축제 둘째 날'],['memo','메모','area'],['done','완료했어요','check']];
+const EF = [['title','일정 이름','text'],['date','시작 날짜','date'],['end','끝나는 날','date','하루짜리면 비워두세요'],['time','시작 시간','time'],['etime','끝나는 시간','etime','24시까지면 24:00에 체크'],['cat','종류','evcat'],['chars','관련 캐릭터','chars'],['ingame','커뮤 안의 시점','text','예: 1학기 3주차, 축제 둘째 날'],['memo','메모','area'],['done','완료했어요','check']];
 const NF = [['type','종류','ntype'],['date','언제','date'],['text','내용','area','약속 내용이나 기억할 대사'],['chars','관련 캐릭터','chars'],['due','약속 기한','date','기한이 있을 때만'],['status','약속 상태','nstatus'],['context','상황·메모','area','어떤 상황이었는지, 왜 중요한지'],['tags','태그','text','쉼표로 구분'],['pin','맨 위에 고정','check'],PHF];
 RF.push(PHF);
 const TF = [['title','제목','text'],['date','날짜','date'],['chars','관련 캐릭터','chars'],['tags','태그','text','쉼표로 구분'],['memo','메모','area','이 타래에서 기억할 점'],PHF];
@@ -1500,7 +1522,7 @@ function openEditor(kind, id, vals, opt = {}) {
   if (kind === 'char') html = stSel + fieldHtml(CF[16], v.img) + fieldHtml(CF[17], v.full) + fieldHtml(CF[0], v.name) + fieldHtml(CF[1], v.mine) + fieldHtml(CF[3], v.color) + fieldHtml(CF[2], v.owner) + fieldHtml(CF[18], v.acct) + grp(['age', 'gender', 'height', 'species']) + grp(['theme', 'tags']) + CF.slice(10, 16).map(f => fieldHtml(f, v[f[0]])).join('');
   else if (kind === 'rel') html = grp(['from', 'to']) + RF.slice(2).map(f => fieldHtml(f, v[f[0]])).join('');
   else if (kind === 'thread') html = TF.map(f => fieldHtml(f, v[f[0]])).join('') + (ed.extra || cur?.tweets ? `<p class="mute" style="font-size:14px;margin:0">글 ${((ed.extra || cur).tweets || []).length}개가 들어 있어요.</p>` : '');
-  else if (kind === 'event') html = fieldHtml(EF[0], v.title) + grp(['date', 'end']) + grp(['time', 'cat']) + EF.slice(5).map(f => fieldHtml(f, v[f[0]])).join('');
+  else if (kind === 'event') html = fieldHtml(EF[0], v.title) + grp(['date', 'time']) + grp(['end', 'etime']) + fieldHtml(EF[5], v.cat) + EF.slice(6).map(f => fieldHtml(f, v[f[0]])).join('');
   else html = grp(['type', 'date']) + fieldHtml(NF[2], v.text) + fieldHtml(NF[3], v.chars) + `<div class="two" id="promF">${fieldHtml(NF[4], v.due)}${fieldHtml(NF[5], v.status)}</div>` + NF.slice(6).map(f => fieldHtml(f, v[f[0]])).join('');
   $('dlgB').innerHTML = html;
   $('dlgDel').classList.toggle('hide', !id);
@@ -1510,10 +1532,12 @@ function openEditor(kind, id, vals, opt = {}) {
   if (kind === 'note') $('promF').classList.toggle('hide', $('f-type').value !== '약속');
   if (!$('dlg').open) $('dlg').showModal();
 }
+document.addEventListener('change', e => { if (e.target.id === 'f-e24') { const t = $('f-etime'); if (t) { t.disabled = e.target.checked; if (e.target.checked) t.value = ''; } } });
 function readForm() {
   if (!ed) return {};
   const o = {};
   SPEC[ed.kind].forEach(([k, , t]) => {
+    if (t === 'etime') { o[k] = $('f-e24')?.checked ? '24:00' : ($('f-' + k)?.value || ''); return; }
     if (t === 'chars') { o[k] = [...$('dlgB').querySelectorAll('[data-ch]')].filter(e => e.checked).map(e => e.dataset.ch); return; }
     const el = $('f-' + k); if (!el) return;
     o[k] = t === 'check' ? el.checked : el.value.trim();
@@ -1896,7 +1920,7 @@ addEventListener('hashchange', route);
 /* markdown export */
 addEventListener('claude:export', e => {
   e.detail.setRows('#cdetail', chars().map(c => ({ 이름: c.name, 구분: c.mine ? '내 캐릭터' : (c.owner || ''), 나이: c.age || '', 소속: c.species || '', 키워드: c.tags || '', 성격: c.personality || '', 말투: c.speech || '' })));
-  e.detail.setRows('#upL', all('event').map(v => ({ 날짜: v.date + (evEnd(v) !== v.date ? ' ~ ' + evEnd(v) : ''), 시간: v.time || '', 일정: v.title || '', 종류: v.cat || '', 관련: (v.chars || []).map(id => charById(id)?.name).filter(Boolean).join(', '), 커뮤시점: v.ingame || '', 메모: v.memo || '', 완료: v.done ? '예' : '' })));
+  e.detail.setRows('#upL', all('event').map(v => ({ 날짜: v.date + (evEnd(v) !== v.date ? ' ~ ' + evEnd(v) : ''), 시간: [v.time, v.etime].filter(Boolean).join(' ~ '), 일정: v.title || '', 종류: v.cat || '', 관련: (v.chars || []).map(id => charById(id)?.name).filter(Boolean).join(', '), 커뮤시점: v.ingame || '', 메모: v.memo || '', 완료: v.done ? '예' : '' })));
   e.detail.setRows('#notes', notesAll().map(n => ({ 종류: n.type, 내용: n.text || '', 관련: (n.chars || []).map(id => charById(id)?.name).filter(Boolean).join(', '), 날짜: n.date || '', 기한: n.due || '', 상태: n.type === '약속' ? (n.status || '지켜야 함') : '', 상황: n.context || '', 태그: n.tags || '', 고정: n.pin ? '예' : '' })));
 });
 
