@@ -1060,10 +1060,10 @@ function openRlog(id, preset = {}) {
   $('rT').textContent = l ? '위치란 편집' : ch ? `${ch}의 위치란 바뀜` : '위치란 기록';
   $('rB').innerHTML = `
     <datalist id="r-names">${[...km.keys()].map(n => `<option value="${esc(n)}">`).join('')}</datalist>
-    <div class="two"><label class="fl"><span>캐릭터</span><input id="r-ch" list="r-names" maxlength="30" placeholder="예: 윈 S. 에이사" value="${esc(ch)}"></label>
-    <label class="fl"><span>@아이디 <small>선택</small></span><input id="r-h" maxlength="20" placeholder="Win__asa" value="${esc(l?.h || km.get(ch) || '')}"></label></div>
+    <div class="two"><label class="fl"><span>캐릭터</span><input id="r-ch" list="r-names" maxlength="30" placeholder="예: 루나" value="${esc(ch)}"></label>
+    <label class="fl"><span>@아이디 <small>선택</small></span><input id="r-h" maxlength="20" placeholder="luna_cm" value="${esc(l?.h || km.get(ch) || '')}"></label></div>
     ${km.size ? `<div class="rpick" id="r-chpick">${[...km.keys()].slice(0, 40).map(n => `<button type="button" data-rpk="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
-    <label class="fl"><span>위치란 <small id="r-cnt"></small></span><input id="r-text" maxlength="60" placeholder="예: 하루 빨리 집에 가고 싶어." value="${esc(l?.text || '')}"></label>
+    <label class="fl"><span>위치란 <small id="r-cnt"></small></span><input id="r-text" maxlength="60" placeholder="예: 오늘 밤엔 별이 잘 보이려나." value="${esc(l?.text || '')}"></label>
     ${prev && !l ? `<small class="mute" style="margin-top:-8px">지금 위치란: 📍 ${esc(prev.text)}</small>` : ''}
     <label class="fl"><span>시간</span><input id="r-at" type="datetime-local" value="${esc(l?.at || nowLocal())}"></label>
     <div class="fl"><span>대화 상대 <small>이 위치란이 말을 거는·답하는 캐릭터 · 없으면 비워둬요</small></span>
