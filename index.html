@@ -43,7 +43,8 @@ header h1{font-size:clamp(22px,2.6vw,26px);font-weight:800;letter-spacing:-.04em
 nav{display:inline-flex;gap:2px;padding:4px;border-radius:14px;background:var(--soft);overflow-x:auto;max-width:100%}
 nav a{color:var(--mute);text-decoration:none;padding:0 18px;min-height:40px;display:flex;align-items:center;border-radius:10px;font-weight:600;font-size:15px;flex:none}
 nav a:hover{color:var(--ink)}
-@media(max-width:760px){header{position:static}nav{order:3;width:100%;display:flex}nav a{flex:1;justify-content:center;padding:0 10px}}
+@media(max-width:760px){header{position:static}nav{order:3;width:100%;display:flex}nav a{flex:1;justify-content:center;padding:0 10px;white-space:nowrap}}
+@media(max-width:480px){nav a{padding:0 6px;font-size:14px}}
 nav a[aria-current]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 main{padding-block:28px 72px}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:clamp(24px,5vw,56px);text-align:center}
@@ -354,6 +355,51 @@ dialog form{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:c
 .ytx{display:flex;flex-direction:column;gap:4px;min-width:0}.ytx b{font-weight:600}.ytx a{font-size:13px}
 .ytf{width:min(560px,100%);aspect-ratio:16/9;border:0;border-radius:10px;display:block;flex:none}
 .yt:has(.ytf){flex-direction:column;align-items:flex-start}
+.qlinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.qlinks a{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;max-width:220px}
+.qlinks a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qlinks a:hover{border-color:var(--ink)}
+.qlinks a i{font-style:normal;font-size:12px;color:var(--mute)}
+.qlinks button{min-height:34px;padding:0 12px;font-size:13px;border-radius:999px;border-style:dashed;color:var(--mute);font-weight:600}
+#lB{overflow:auto;padding:8px 22px 12px;display:grid;gap:10px}
+.lrow{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:8px;align-items:center}
+.lrow button{min-height:44px;padding:0 12px}
+.lpre{display:flex;flex-wrap:wrap;gap:6px}.lpre button{min-height:32px;padding:0 10px;font-size:13px;border-radius:999px}
+@media(max-width:560px){.lrow{grid-template-columns:1fr auto}.lrow input:first-child{grid-column:1/-1}}
+.rhead{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:14px}
+.rtitle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rtitle h2{font-size:26px;letter-spacing:-.03em}.rtitle select{width:auto;font-weight:700;font-size:18px}
+.rlive{font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:6px}.rlive::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9c9d0}.rlive.on::before{background:#22a06b}
+.rmem{display:flex;gap:4px;flex-wrap:wrap;flex:1}.rmem span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--soft)}
+.ract{display:flex;gap:8px;align-items:center}.ract b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em}
+.rmenu summary{min-height:36px;padding:0 12px;font-size:14px}
+.rmenu>div{right:0;left:auto}
+.rseg{margin-bottom:4px}
+.rgrid{display:grid;grid-template-columns:clamp(220px,22%,300px) minmax(0,1fr);gap:24px;align-items:start;margin-top:16px}
+.rplaces{display:grid;gap:6px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:2px}
+.rplaces button{display:grid;gap:2px;text-align:left;padding:10px 14px;min-height:0;font-weight:400}
+.rplaces button[aria-pressed=true]{border-color:var(--ink);box-shadow:var(--sh)}
+.rplaces b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rplaces small{color:var(--mute);font-size:12.5px}
+.rday{font-size:13px;color:var(--mute);margin:18px 0 8px;font-weight:700}.rday:first-of-type{margin-top:0}
+.rlog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--sh)}
+.rlh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:8px}
+.rpl{font-weight:800;font-size:14px;padding:3px 10px;border-radius:8px;background:var(--ink);color:var(--bg)}
+.rlh time{font-size:13px;color:var(--mute)}
+.rcs{display:flex;flex-wrap:wrap;gap:4px}.rcs button,.rpick button{min-height:28px;padding:0 10px;font-size:13px;border-radius:999px;background:var(--soft);border:0;font-weight:600}
+.rpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:-6px}.rpick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rtx{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}.rtx b{font-weight:700}.rtx a{color:var(--acc)}
+.rlf{display:flex;gap:10px;align-items:center;margin-top:8px}.rlf small{color:var(--mute);font-size:12.5px;flex:1}.rlf a{font-size:13px;color:var(--acc);text-decoration:none}
+.rsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:16px}
+.rsum>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rsum small{flex-basis:100%;color:var(--mute);font-size:13px;font-weight:700}
+.rchip{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--soft);font-weight:600}.rchip.new{background:light-dark(#e6f6ee,#123326);color:light-dark(#137a4b,#6fe0a8)}
+.rpairs{display:grid;gap:8px}
+.rpair{display:grid;grid-template-columns:minmax(0,1.3fr) auto 90px minmax(0,1.6fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.rpn{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rpn i{font-style:normal;color:var(--mute)}
+.rsp{display:inline-flex;align-items:flex-end;gap:3px;height:26px}.rsp i{width:7px;border-radius:2px;background:light-dark(#c9cdd6,#3a3a42)}
+.rnum{display:grid}.rnum b{font-size:20px}.rnum small,.rpm small{color:var(--mute);font-size:12.5px}
+.rpm{display:grid;gap:2px;min-width:0}.rpm small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rB{overflow:auto;padding:8px 22px 12px;display:grid;gap:14px}
+@media(max-width:860px){.rgrid{grid-template-columns:1fr}.rplaces{position:static;display:flex;overflow-x:auto;max-height:none}.rplaces button{flex:none}.rpair{grid-template-columns:1fr auto;gap:8px 12px}.rpm{grid-column:1/-1}.rnum{text-align:right}}
 </style>
 <script src="firebase-config.js"></script>
 <script type="module">
@@ -383,6 +429,7 @@ try {
         <a href="#notes" data-v="notes">기억·관계</a>
         <a href="#sched" data-v="sched">일정</a>
         <a href="#threads" data-v="threads">타래</a>
+        <a href="#room" data-v="room">커뮤 방</a>
       </nav>
       <div class="acts">
         <select id="phaseSel" aria-label="성장 단계"></select>
@@ -401,6 +448,7 @@ try {
         <input type="file" id="imp" accept=".json,application/json" hidden>
       </div>
     </div>
+    <div class="qlinks" id="qlinks" aria-label="커뮤 바로가기"></div>
   </div>
 </header>
 
@@ -421,6 +469,8 @@ try {
     <div class="tgrid"><div id="tlist"></div><div id="tview"></div></div>
     <input type="file" id="tfile" accept=".html,.htm,text/html" multiple hidden>
   </section>
+
+  <section id="v-room" class="hide"></section>
 
   <section id="v-sched" class="hide">
     <div class="sgrid">
@@ -466,6 +516,21 @@ try {
   </section>
 </main>
 
+<dialog id="ldlg">
+  <form id="lfrm" method="dialog">
+    <h2 style="font-size:24px;padding:20px 22px 4px">커뮤 바로가기</h2>
+    <div id="lB"></div>
+    <div class="dbar"><button type="button" id="lAdd">+ 링크 추가</button><span class="sp"></span><button type="button" id="lX">취소</button><button type="submit" class="pri">저장</button></div>
+  </form>
+</dialog>
+<dialog id="rdlg">
+  <form id="rfrm" method="dialog">
+    <h2 id="rT" style="font-size:24px;padding:20px 22px 8px"></h2>
+    <div id="rB"></div>
+    <div class="dbar"><button type="button" id="rDel" class="ghost danger">삭제</button><span class="sp"></span><button type="button" id="rX">취소</button><button type="submit" class="pri">저장</button></div>
+  </form>
+</dialog>
+<input type="file" id="rfile" accept=".html,.htm,text/html" hidden>
 <dialog id="dlg">
   <form id="frm" method="dialog">
     <h2 id="dlgT"></h2>
@@ -646,6 +711,7 @@ async function storeCheck() {
 }
 function onUser(u) {
   if (unsub) { unsub(); unsub = null; }
+  window.roomUser?.(u);
   fbUser = u; items = new Map(); col = null;
   $('authBtn').classList.toggle('hide', !!u); $('acct').classList.toggle('hide', !u);
   if (!u) { useLocal('로그인하지 않아 이 브라우저에만 저장 중이에요. 로그인하면 어디서든 이어서 쓸 수 있어요.'); return; }
@@ -706,8 +772,9 @@ function toast(t, undo) {
 /* ---------- render ---------- */
 function render() {
   document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.v === view));
-  ['chars', 'notes', 'sched', 'threads'].forEach(v => $('v-' + v).classList.toggle('hide', v !== view));
-  $('addBtn').textContent = { chars: '+ 캐릭터 추가', notes: ntype === '관계' ? '+ 관계 추가' : '+ 기억할 것 추가', sched: '+ 일정 추가', threads: '+ 타래 가져오기' }[view];
+  ['chars', 'notes', 'sched', 'threads', 'room'].forEach(v => $('v-' + v).classList.toggle('hide', v !== view));
+  $('addBtn').textContent = { chars: '+ 캐릭터 추가', notes: ntype === '관계' ? '+ 관계 추가' : '+ 기억할 것 추가', sched: '+ 일정 추가', threads: '+ 타래 가져오기', room: '+ 위치대화 기록' }[view];
+  $('addBtn').classList.toggle('hide', view === 'room' && !(typeof curRoom === 'function' && curRoom()));
   $('addBtn').disabled = mode === 'loading';
   const ps = phases();
   if (mode !== 'loading' && phase && phase !== ALL && !ps.some(p => p.id === phase)) phase = '';
@@ -717,7 +784,334 @@ function render() {
   if (view === 'notes') renderNotes();
   if (view === 'sched') renderSched();
   if (view === 'threads') renderThreads();
+  if (view === 'room' && typeof renderRoom === 'function') renderRoom();
+  renderQlinks();
 }
+
+/* ---------- 커뮤 바로가기 링크 ---------- */
+const LPRE = ['세계관', '공지', '상점', '가이드', '신청서', '캐릭터 시트', '일정표', '디스코드'];
+const qlinks = () => (items.get(SETID)?.links || []).filter(l => l && /^https?:\/\//.test(l.u));
+const lIcon = t => /세계관|설정/.test(t) ? '🌏' : /공지/.test(t) ? '📢' : /상점|샵/.test(t) ? '🛒' : /가이드|룰|규칙/.test(t) ? '📖' : /신청/.test(t) ? '📝' : /시트|프로필/.test(t) ? '🗂️' : /일정|캘린더/.test(t) ? '📅' : /디스코드|디코/.test(t) ? '💬' : '🔗';
+function renderQlinks() {
+  const ls = qlinks(), el = $('qlinks'); if (!el) return;
+  el.innerHTML = ls.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener" title="${esc(l.u)}"><i aria-hidden="true">${lIcon(l.t)}</i><span>${esc(l.t || l.u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 24))}</span></a>`).join('')
+    + `<button type="button" id="qlEdit">${ls.length ? '편집' : '+ 커뮤 링크 (세계관·공지·상점·가이드…)'}</button>`;
+}
+function lRow(t = '', u = '') { const d = document.createElement('div'); d.className = 'lrow'; d.innerHTML = `<input class="lt" maxlength="20" placeholder="이름 (예: 세계관)" aria-label="링크 이름" value="${esc(t)}"><input class="lu" type="url" placeholder="https://…" aria-label="링크 주소" value="${esc(u)}"><button type="button" class="ghost" data-lrm aria-label="이 링크 지우기">✕</button>`; return d; }
+function openLinks() {
+  const b = $('lB'); b.innerHTML = '<p class="mute" style="margin:0;font-size:14px">커뮤 세계관, 공지, 상점, 가이드 같은 링크를 넣어두면 화면 위에서 어느 탭에서든 바로 열 수 있어요.</p><div class="lpre">' + LPRE.map(p => `<button type="button" data-lpre="${p}">+ ${p}</button>`).join('') + '</div><div id="lRows" style="display:grid;gap:8px"></div>';
+  const ls = qlinks(); (ls.length ? ls : [{ t: '', u: '' }]).forEach(l => $('lRows').append(lRow(l.t, l.u)));
+  $('ldlg').showModal();
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#qlEdit')) return openLinks();
+  const p = e.target.closest('[data-lpre]'); if (p) { const rows = [...document.querySelectorAll('#lRows .lrow')]; const empty = rows.find(r => !r.querySelector('.lt').value && !r.querySelector('.lu').value); const r = empty || lRow(); r.querySelector('.lt').value = p.dataset.lpre; if (!empty) $('lRows').append(r); r.querySelector('.lu').focus(); return; }
+  const rm = e.target.closest('[data-lrm]'); if (rm) { rm.closest('.lrow').remove(); return; }
+});
+$('lAdd').addEventListener('click', () => { const r = lRow(); $('lRows').append(r); r.querySelector('.lt').focus(); });
+$('lX').addEventListener('click', () => $('ldlg').close());
+$('lfrm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const rows = [...document.querySelectorAll('#lRows .lrow')].map(r => ({ t: r.querySelector('.lt').value.trim().slice(0, 20), u: r.querySelector('.lu').value.trim() })).filter(l => l.u);
+  const bad = rows.find(l => !/^https?:\/\/\S+$/.test(l.u)); if (bad) { toast(`‘${bad.t || bad.u}’ 주소는 https://로 시작해야 해요.`); return; }
+  $('ldlg').close();
+  await save({ ...items.get(SETID), id: SETID, kind: 'cfg', links: rows.slice(0, 20) });
+  render(); toast(rows.length ? '커뮤 링크를 저장했어요.' : '커뮤 링크를 모두 지웠어요.');
+});
+/* ---------- 커뮤 방: 친구들과 위치대화를 함께 모으는 공간 ----------
+   rooms/{초대코드}            방 정보 (이름, 방장, 멤버, 닉네임)
+   rooms/{초대코드}/logs/{id}  위치대화 기록 (장소, 시간, 등장 캐릭터, 대화, 링크)
+   방 멤버는 모두 실시간으로 같은 기록을 보고 고칠 수 있어요. */
+let rooms = [], roomId = '', rlogs = [], rUnsubRooms = null, rUnsubLogs = null, rTab = 'log', rPlace = '', rChar = '', rQ = '', rPair = '', rLive = false, rPendingJoin = '', rEd = null;
+const RKEY = 'ocnote.room', CODE_AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const rRef = id => fb.F.doc(fb.db, 'rooms', id);
+const rLogCol = id => fb.F.collection(fb.db, 'rooms', id, 'logs');
+const curRoom = () => rooms.find(r => r.id === roomId);
+const myName = r => (r?.names || {})[fbUser?.uid] || fbUser?.displayName || '나';
+const pad2 = n => String(n).padStart(2, '0');
+const nowLocal = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const fmtAt = s => { const d = new Date(s); if (isNaN(d)) return ''; const t = new Date(); const same = d.toDateString() === t.toDateString(); return (same ? '오늘' : `${d.getMonth() + 1}월 ${d.getDate()}일${d.getFullYear() !== t.getFullYear() ? ` ${d.getFullYear()}` : ''}`) + ` ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const splitNames = s => [...new Set(String(s || '').split(/[,，、\n]/).map(x => x.trim().replace(/^@/, '')).filter(Boolean))].slice(0, 30);
+const lineNames = txt => [...new Set(String(txt || '').split('\n').map(l => (l.match(/^\s*([^:：\n]{1,20}?)\s*[:：]/) || [])[1]).filter(x => x && !/^https?$/i.test(x)))];
+
+/* ----- 로그인 상태가 바뀌면 내 방 목록을 다시 구독 ----- */
+window.roomUser = u => {
+  rUnsubRooms?.(); rUnsubRooms = null; rUnsubLogs?.(); rUnsubLogs = null;
+  rooms = []; rlogs = []; rLive = false; rTab = 'log'; rQ = '';
+  if (!u || !fb) { if (view === 'room') renderRoom(); return; }
+  try { roomId = localStorage.getItem(RKEY) || ''; } catch (e) {}
+  rUnsubRooms = fb.F.onSnapshot(fb.F.query(fb.F.collection(fb.db, 'rooms'), fb.F.where('members', 'array-contains', u.uid)), s => {
+    rooms = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => (a.created || 0) - (b.created || 0));
+    if (!rooms.some(r => r.id === roomId)) setRoom(rooms[0]?.id || '', true);
+    else if (!rUnsubLogs) setRoom(roomId, true);
+    if (rPendingJoin) { const c = rPendingJoin; rPendingJoin = ''; joinRoom(c); }
+    if (view === 'room') renderRoom();
+  }, e => { console.error(e); rooms = []; if (view === 'room') renderRoom(e?.code === 'permission-denied' ? 'rules' : 'net'); });
+};
+
+function setRoom(id, quiet) {
+  if (id === roomId && rUnsubLogs && !quiet) return;
+  rUnsubLogs?.(); rUnsubLogs = null; rlogs = []; rLive = false; rPlace = ''; rChar = ''; rPair = '';
+  roomId = id; try { id ? localStorage.setItem(RKEY, id) : localStorage.removeItem(RKEY); } catch (e) {}
+  if (!id || !fb) { if (view === 'room') renderRoom(); return; }
+  rUnsubLogs = fb.F.onSnapshot(rLogCol(id), { includeMetadataChanges: true }, s => {
+    rlogs = s.docs.map(d => ({ ...d.data(), id: d.id }));
+    rLive = !s.metadata.fromCache;
+    if (view === 'room') renderRoom();
+  }, e => { console.error(e); rlogs = []; if (view === 'room') renderRoom(e?.code === 'permission-denied' ? 'rules' : 'net'); });
+  if (view === 'room') renderRoom();
+}
+
+/* ----- 방 만들기 · 들어가기 · 나가기 ----- */
+function askNick(def) { const n = prompt('이 방에서 친구들에게 보일 내 닉네임을 적어주세요.', def || fbUser?.displayName || ''); return n === null ? null : (n.trim().slice(0, 20) || '이름 없음'); }
+async function createRoom() {
+  if (!fbUser) return $('authBtn').click();
+  const name = prompt('방 이름을 정해주세요. (예: 성운학원 커뮤)', ''); if (name === null) return;
+  const nick = askNick(); if (nick === null) return;
+  let code = '';
+  for (let k = 0; k < 5 && !code; k++) {
+    const c = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => CODE_AB[b % 32]).join('');
+    try { const s = await fb.F.getDoc(rRef(c)); if (!s.exists()) code = c; } catch (e) { code = c; }
+  }
+  try {
+    await fb.F.setDoc(rRef(code), { name: name.trim().slice(0, 40) || '우리 커뮤', owner: fbUser.uid, members: [fbUser.uid], names: { [fbUser.uid]: nick }, created: Date.now() });
+    setRoom(code); rTab = 'log'; toast(`방을 만들었어요. 초대 코드 ${code}를 친구들에게 보내주세요.`);
+  } catch (e) { console.error(e); toast(e?.code === 'permission-denied' ? 'Firebase 보안 규칙을 새 버전으로 바꿔야 방을 만들 수 있어요. 설정방법.md를 확인해주세요.' : '방을 만들지 못했어요. 잠시 뒤 다시 해주세요.'); }
+}
+async function joinRoom(codeIn) {
+  if (!fbUser) { rPendingJoin = codeIn || ''; return $('authBtn').click(); }
+  const code = (codeIn ?? prompt('친구에게 받은 초대 코드 8자리를 적어주세요.', '') ?? '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!code) return;
+  if (!/^[A-Z0-9]{8}$/.test(code)) { toast('초대 코드는 영어·숫자 8자리예요.'); return; }
+  if (rooms.some(r => r.id === code)) { setRoom(code); location.hash = 'room'; return; }
+  try {
+    const s = await fb.F.getDoc(rRef(code));
+    if (!s.exists()) { toast('그런 방이 없어요. 초대 코드를 다시 확인해주세요.'); return; }
+    if (!confirm(`“${s.data().name}” 방에 들어갈까요?`)) return;
+    const nick = askNick(); if (nick === null) return;
+    await fb.F.updateDoc(rRef(code), { members: fb.F.arrayUnion(fbUser.uid), [`names.${fbUser.uid}`]: nick });
+    setRoom(code); location.hash = 'room'; toast(`“${s.data().name}” 방에 들어왔어요.`);
+  } catch (e) { console.error(e); toast(e?.code === 'permission-denied' ? '방에 들어가지 못했어요. 방장에게 Firebase 보안 규칙 업데이트를 부탁해주세요.' : '방에 들어가지 못했어요. 잠시 뒤 다시 해주세요.'); }
+}
+async function leaveRoom() {
+  const r = curRoom(); if (!r) return;
+  const alone = (r.members || []).length <= 1;
+  if (!confirm(alone ? `“${r.name}” 방에 나 혼자 있어요. 나가면 방과 기록이 모두 지워져요. 나갈까요?` : `“${r.name}” 방에서 나갈까요? 기록은 방에 남아 있고, 초대 코드로 다시 들어올 수 있어요.`)) return;
+  try {
+    if (alone && r.owner === fbUser.uid) {
+      for (const l of rlogs) await fb.F.deleteDoc(fb.F.doc(fb.db, 'rooms', r.id, 'logs', l.id));
+      await fb.F.deleteDoc(rRef(r.id));
+    } else await fb.F.updateDoc(rRef(r.id), { members: fb.F.arrayRemove(fbUser.uid), [`names.${fbUser.uid}`]: fb.F.deleteField() });
+    setRoom(''); toast('방에서 나왔어요.');
+  } catch (e) { console.error(e); toast('나가지 못했어요. 잠시 뒤 다시 해주세요.'); }
+}
+async function renameRoom() {
+  const r = curRoom(); if (!r) return;
+  const n = prompt('방 이름', r.name || ''); if (n === null || !n.trim()) return;
+  try { await fb.F.updateDoc(rRef(r.id), { name: n.trim().slice(0, 40) }); } catch (e) { toast('이름을 바꾸지 못했어요.'); }
+}
+async function renameMe() {
+  const r = curRoom(); if (!r) return;
+  const n = askNick(myName(r)); if (n === null) return;
+  try { await fb.F.updateDoc(rRef(r.id), { [`names.${fbUser.uid}`]: n }); } catch (e) { toast('닉네임을 바꾸지 못했어요.'); }
+}
+async function copyInvite() {
+  const r = curRoom(); if (!r) return;
+  const link = location.origin + location.pathname + '#join=' + r.id;
+  const txt = `자캐 노트 “${r.name}” 방 초대\n초대 코드: ${r.id}\n${link}`;
+  try { await navigator.clipboard.writeText(txt); toast('초대 코드와 링크를 복사했어요. 친구에게 보내주세요.'); }
+  catch (e) { prompt('아래 내용을 복사해서 친구에게 보내주세요.', txt); }
+}
+
+/* ----- 화면 ----- */
+const placesOf = () => { const m = new Map(); for (const l of rlogs) { const p = (l.place || '').trim() || '장소 없음'; const o = m.get(p) || { n: 0, last: '' }; o.n++; if ((l.at || '') > o.last) o.last = l.at || ''; m.set(p, o); } return [...m].sort((a, b) => b[1].last.localeCompare(a[1].last)); };
+const namesOf = () => { const s = new Map(); for (const l of rlogs) for (const c of l.chars || []) s.set(c, (s.get(c) || 0) + 1); return [...s].sort((a, b) => b[1] - a[1]).map(x => x[0]); };
+const pairKey = (a, b) => [a, b].sort().join('\u0001');
+
+function pairsOf() {
+  const m = new Map();
+  for (const l of rlogs) {
+    const cs = [...new Set(l.chars || [])];
+    for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) {
+      const k = pairKey(cs[i], cs[j]); const o = m.get(k) || { a: [cs[i], cs[j]].sort()[0], b: [cs[i], cs[j]].sort()[1], logs: [] };
+      o.logs.push(l); m.set(k, o);
+    }
+  }
+  return [...m.values()].map(o => { o.logs.sort((x, y) => String(x.at).localeCompare(String(y.at))); o.first = o.logs[0]?.at || ''; o.last = o.logs[o.logs.length - 1]?.at || ''; return o; });
+}
+const weekIdx = at => { const d = new Date(at); if (isNaN(d)) return -1; return Math.floor((Date.now() - d.getTime()) / (7 * 864e5)); };
+function spark(logs) {
+  const W = 8, c = Array(W).fill(0); for (const l of logs) { const w = weekIdx(l.at); if (w >= 0 && w < W) c[W - 1 - w]++; }
+  const mx = Math.max(1, ...c);
+  return `<span class="rsp" title="최근 8주, 주마다 대화 수 (오른쪽이 이번 주)">${c.map((v, i) => `<i style="height:${v ? 4 + Math.round(v / mx * 20) : 2}px${i === W - 1 ? ';background:var(--acc)' : ''}"></i>`).join('')}</span>`;
+}
+function fmtText(t) {
+  return String(t || '').split('\n').map(line => {
+    const m = line.match(/^(\s*)([^:：\n]{1,20}?)(\s*[:：])(.*)$/);
+    return m && !/^https?$/i.test(m[2]) ? `${esc(m[1])}<b>${esc(m[2])}</b>${esc(m[3])}${linkify(m[4])}` : linkify(line);
+  }).join('\n');
+}
+
+function renderRoom(err) {
+  const el = $('v-room');
+  if (!fb || !fbUser) {
+    el.innerHTML = `<div class="empty"><h2>친구들과 커뮤 방 만들기</h2><p>방을 만들고 초대 코드를 보내면, 친구들과 위치대화를 실시간으로 함께 모으고 누가 누구랑 이야기하는지 볼 수 있어요. 로그인해야 쓸 수 있어요.</p><div class="acts"><button class="pri" type="button" data-room="login">${fb ? 'Google로 로그인' : '로그인 준비 중…'}</button></div></div>`;
+    return;
+  }
+  if (err === 'rules') { el.innerHTML = `<div class="empty"><h2>보안 규칙 업데이트가 필요해요</h2><p>커뮤 방을 쓰려면 Firebase 콘솔의 Firestore 규칙을 새 버전(firestore.rules)으로 바꿔 게시해야 해요. 설정방법.md의 “커뮤 방 켜기”를 따라 해주세요.</p></div>`; return; }
+  if (!rooms.length) {
+    el.innerHTML = `<div class="empty"><h2>아직 들어간 방이 없어요</h2><p>방을 만들고 초대 코드를 친구들에게 보내거나, 친구에게 받은 코드로 들어가 보세요. 방 안의 위치대화는 멤버 모두가 실시간으로 함께 보고 고칠 수 있어요.</p><div class="acts"><button class="pri" type="button" data-room="create">+ 방 만들기</button><button type="button" data-room="join">초대 코드로 들어가기</button></div></div>`;
+    return;
+  }
+  const r = curRoom() || rooms[0], mem = (r.members || []).map(u => (r.names || {})[u] || '이름 없음');
+  const head = `<div class="rhead">
+    <div class="rtitle">${rooms.length > 1 ? `<select id="rSel" aria-label="방 고르기">${rooms.map(x => `<option value="${esc(x.id)}"${x.id === r.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>` : `<h2>${esc(r.name)}</h2>`}
+      <span class="rlive${rLive ? ' on' : ''}">${rLive ? '실시간 연결됨' : '연결 중…'}</span></div>
+    <div class="rmem" title="${esc(mem.join(', '))}">${mem.slice(0, 6).map(n => `<span>${esc(n)}</span>`).join('')}${mem.length > 6 ? `<span>+${mem.length - 6}</span>` : ''}</div>
+    <div class="ract"><button type="button" class="sm" data-room="invite">초대 코드 <b>${esc(r.id)}</b> 복사</button>
+      <details class="menu rmenu"><summary class="sm">방 설정</summary><div>
+        <button type="button" data-room="renameMe">내 닉네임 바꾸기 (${esc(myName(r))})</button>
+        <button type="button" data-room="rename">방 이름 바꾸기</button>
+        <button type="button" data-room="create">새 방 만들기</button>
+        <button type="button" data-room="join">다른 방 코드로 들어가기</button>
+        <button type="button" data-room="leave" class="danger">이 방에서 나가기</button>
+      </div></details></div>
+  </div>
+  <div class="seg rseg" role="tablist"><button type="button" data-rtab="log" aria-pressed="${rTab === 'log'}">위치대화 ${rlogs.length}</button><button type="button" data-rtab="who" aria-pressed="${rTab === 'who'}">누가 누구랑</button></div>`;
+  el.innerHTML = head + (rTab === 'who' ? whoHtml() : logHtml());
+}
+
+function logHtml() {
+  const pl = placesOf(), names = namesOf(), q = rQ.trim().toLowerCase();
+  if (rPlace && !pl.some(p => p[0] === rPlace)) rPlace = '';
+  if (rChar && !names.includes(rChar)) rChar = '';
+  const list = rlogs.filter(l => (!rPlace || ((l.place || '').trim() || '장소 없음') === rPlace) && (!rChar || (l.chars || []).includes(rChar)) && (!q || [l.place, l.text, ...(l.chars || [])].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')) || (b.ct || 0) - (a.ct || 0));
+  if (!rlogs.length) return `<div class="empty" style="margin-top:16px"><h2>첫 위치대화를 남겨보세요</h2><p>위치란에서 오간 짧은 대화를 장소, 시간, 등장 캐릭터와 함께 적어두면 방 친구들 화면에도 바로 나타나요. “이름: 대사”처럼 적으면 등장 캐릭터를 자동으로 알아봐요.</p><div class="acts"><button class="pri" type="button" data-room="add">+ 위치대화 기록</button></div></div>`;
+  const places = `<div class="rplaces"><button type="button" data-rplace="" aria-pressed="${!rPlace}"><b>모든 장소</b><small>${rlogs.length}개</small></button>${pl.map(([p, o]) => `<button type="button" data-rplace="${esc(p)}" aria-pressed="${p === rPlace}"><b>${esc(p)}</b><small>${o.n}개 · ${esc(fmtAt(o.last))}</small></button>`).join('')}</div>`;
+  const bar = `<div class="bar" style="margin:0 0 14px"><input type="search" id="rQ" placeholder="대화, 캐릭터, 장소 검색" aria-label="위치대화 검색" value="${esc(rQ)}"><select id="rChar" aria-label="캐릭터로 거르기"><option value="">모든 캐릭터</option>${names.map(n => `<option${n === rChar ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></div>`;
+  let lastDay = '';
+  const feed = list.map(l => {
+    const d = String(l.at || '').slice(0, 10), dh = d !== lastDay ? `<h4 class="rday">${esc(d ? fmtDay(d) : '날짜 없음')}</h4>` : ''; lastDay = d;
+    return dh + `<article class="rlog">
+      <div class="rlh"><span class="rpl">${esc((l.place || '').trim() || '장소 없음')}</span><time>${esc(fmtAt(l.at).replace(/^.* (\d\d:\d\d)$/, '$1'))}</time><span class="rcs">${(l.chars || []).map(c => `<button type="button" data-rchar="${esc(c)}">${esc(c)}</button>`).join('')}</span></div>
+      ${l.text ? `<div class="rtx">${fmtText(l.text)}</div>` : ''}
+      <div class="rlf"><small>${esc(l.byName || '')}${l.ebName && l.ebName !== l.byName ? ` · ${esc(l.ebName)} 수정` : ''}</small>${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">원본 ↗</a>` : ''}<button type="button" class="sm ghost" data-redit="${esc(l.id)}">편집</button></div>
+    </article>`;
+  }).join('') || '<p class="mute">조건에 맞는 위치대화가 없어요.</p>';
+  return `<div class="rgrid">${places}<div>${bar}${feed}</div></div>`;
+}
+
+function whoHtml() {
+  const names = namesOf(); if (rPair && !names.includes(rPair)) rPair = '';
+  let ps = pairsOf(); if (rPair) ps = ps.filter(p => p.a === rPair || p.b === rPair);
+  ps.sort((x, y) => y.last.localeCompare(x.last));
+  if (!ps.length) return `<div class="empty" style="margin-top:16px"><h2>아직 이어진 사이가 없어요</h2><p>위치대화에 등장 캐릭터를 두 명 이상 적으면, 누가 누구랑 얼마나 자주 이야기하는지 여기 모여요.</p></div>`;
+  const wk = 7 * 864e5, now = Date.now(), recent = l => now - new Date(l.at).getTime() < wk;
+  const fresh = ps.filter(p => now - new Date(p.first).getTime() < wk);
+  const quiet = ps.filter(p => p.logs.length >= 3 && now - new Date(p.last).getTime() > 3 * wk);
+  const other = p => rPair ? (p.a === rPair ? p.b : p.a) : '';
+  const name2 = p => rPair ? `<b>${esc(other(p))}</b>` : `<b>${esc(p.a)}</b><i>↔</i><b>${esc(p.b)}</b>`;
+  const summary = `<div class="rsum">
+    <div><small>이번 주 새로 이어진 사이</small>${fresh.length ? fresh.map(p => `<span class="rchip new">${esc(p.a)} ↔ ${esc(p.b)}</span>`).join('') : '<span class="mute">없어요</span>'}</div>
+    <div><small>요즘 뜸해진 사이 (3주 넘게 대화 없음)</small>${quiet.length ? quiet.map(p => `<span class="rchip">${esc(p.a)} ↔ ${esc(p.b)}</span>`).join('') : '<span class="mute">없어요</span>'}</div>
+  </div>`;
+  const rows = ps.map(p => { const pl = [...new Set(p.logs.map(l => (l.place || '').trim()).filter(Boolean))];
+    return `<div class="rpair"><div class="rpn">${name2(p)}</div>${spark(p.logs)}<div class="rnum"><span><b>${p.logs.length}</b>번</span><small>이번 주 ${p.logs.filter(recent).length}</small></div><div class="rpm"><small>처음 ${esc(fmtAt(p.first))} · 마지막 ${esc(fmtAt(p.last))}</small><small>${esc(pl.slice(0, 4).join(', '))}${pl.length > 4 ? ' 외' : ''}</small></div></div>`; }).join('');
+  return `<div class="bar" style="margin:16px 0 14px"><select id="rPair" aria-label="캐릭터 고르기"><option value="">모든 사이</option>${names.map(n => `<option${n === rPair ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>${rPair ? `<span class="mute">${esc(rPair)}의 대화 상대 ${ps.length}명</span>` : `<span class="mute">사이 ${ps.length}개 · 최근 대화 순</span>`}</div>${summary}<div class="rpairs">${rows}</div>`;
+}
+
+/* ----- 기록 편집 ----- */
+function openRlog(id) {
+  const r = curRoom(); if (!r) return;
+  const l = id ? rlogs.find(x => x.id === id) : null;
+  rEd = { id: l?.id || '' };
+  const names = [...new Set([...namesOf(), ...chars().map(c => c.name).filter(Boolean)])].slice(0, 60);
+  $('rT').textContent = l ? '위치대화 편집' : '위치대화 기록';
+  $('rB').innerHTML = `
+    <div class="two"><label class="fl"><span>장소</span><input id="r-place" list="r-pl" maxlength="40" placeholder="예: 도서관, 기숙사 휴게실" value="${esc(l?.place || rPlace || '')}"><datalist id="r-pl">${placesOf().map(p => `<option value="${esc(p[0])}">`).join('')}</datalist></label>
+    <label class="fl"><span>시간</span><input id="r-at" type="datetime-local" value="${esc(l?.at || nowLocal())}"></label></div>
+    <label class="fl"><span>등장 캐릭터 <small>쉼표로 구분 · 아래 이름을 눌러 넣거나 빼요</small></span><input id="r-chars" placeholder="예: 루나, 솔라" value="${esc((l?.chars || (rChar ? [rChar] : [])).join(', '))}"></label>
+    ${names.length ? `<div class="rpick">${names.map(n => `<button type="button" data-rpick="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
+    <label class="fl"><span>대화 <small>“이름: 대사”로 적으면 등장 캐릭터를 자동으로 채워요</small></span><textarea id="r-text" rows="8" maxlength="20000" placeholder="루나: 여기서 뭐 해?&#10;솔라: 별 보러 왔지.">${esc(l?.text || '')}</textarea></label>
+    <label class="fl"><span>원본 링크 <small>선택</small></span><input id="r-url" type="url" placeholder="https://x.com/…" value="${esc(l?.url || '')}"></label>
+    <div><button type="button" class="sm" data-room="rfile">타래 백업 파일에서 채우기</button> <small class="mute">북마클릿으로 저장한 HTML을 고르면 대화·캐릭터·시간을 채워요.</small></div>
+    ${l ? `<small class="mute">처음 기록: ${esc(l.byName || '')}${l.ebName ? ` · 마지막 수정: ${esc(l.ebName)}` : ''}</small>` : ''}`;
+  $('rDel').classList.toggle('hide', !l);
+  syncPick(); $('rdlg').showModal();
+}
+function syncPick() { const cur = splitNames($('r-chars')?.value); document.querySelectorAll('[data-rpick]').forEach(b => b.setAttribute('aria-pressed', cur.includes(b.dataset.rpick))); }
+async function saveRlog() {
+  const r = curRoom(); if (!r || !rEd) return;
+  const text = $('r-text').value.replace(/\s+$/, ''), place = $('r-place').value.trim();
+  let cs = splitNames($('r-chars').value); if (!cs.length) cs = lineNames(text);
+  const url = $('r-url').value.trim();
+  if (!place && !text) { toast('장소나 대화 중 하나는 적어주세요.'); return; }
+  const o = { place: place.slice(0, 40), at: $('r-at').value || nowLocal(), chars: cs, text: text.slice(0, 20000), url: /^https?:\/\//.test(url) ? url.slice(0, 500) : '', et: Date.now(), eb: fbUser.uid, ebName: myName(r) };
+  const old = rEd.id ? rlogs.find(x => x.id === rEd.id) : null;
+  if (!old) Object.assign(o, { ct: Date.now(), by: fbUser.uid, byName: myName(r) });
+  const ref = old ? fb.F.doc(fb.db, 'rooms', r.id, 'logs', old.id) : fb.F.doc(rLogCol(r.id));
+  $('rdlg').close();
+  try { await fb.F.setDoc(ref, o, { merge: true }); if (!old) toast(cs.length >= 2 ? `기록했어요. ${cs.join(' · ')}` : '기록했어요.'); }
+  catch (e) { console.error(e); toast('저장하지 못했어요. 인터넷 연결을 확인해주세요.'); }
+}
+async function delRlog() {
+  const r = curRoom(), l = rlogs.find(x => x.id === rEd?.id); if (!r || !l) return;
+  if (!confirm('이 위치대화를 지울까요? 방 친구들 화면에서도 지워져요.')) return;
+  $('rdlg').close();
+  try { await fb.F.deleteDoc(fb.F.doc(fb.db, 'rooms', r.id, 'logs', l.id)); toast('지웠어요.'); } catch (e) { toast('지우지 못했어요.'); }
+}
+
+/* ----- 이벤트 ----- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-room],[data-rtab],[data-rplace],[data-rchar],[data-redit],[data-rpick]'); if (!t) return;
+  if (t.dataset.rpick) { const cur = splitNames($('r-chars').value), n = t.dataset.rpick; $('r-chars').value = (cur.includes(n) ? cur.filter(x => x !== n) : [...cur, n]).join(', '); syncPick(); return; }
+  if (t.dataset.rtab) { rTab = t.dataset.rtab; renderRoom(); return; }
+  if (t.dataset.rplace !== undefined) { rPlace = t.dataset.rplace; renderRoom(); return; }
+  if (t.dataset.rchar) { rChar = rChar === t.dataset.rchar ? '' : t.dataset.rchar; rTab = 'log'; renderRoom(); return; }
+  if (t.dataset.redit) { openRlog(t.dataset.redit); return; }
+  const a = t.dataset.room; t.closest('details')?.removeAttribute('open');
+  if (a === 'login') $('authBtn').click();
+  else if (a === 'create') createRoom();
+  else if (a === 'join') joinRoom();
+  else if (a === 'leave') leaveRoom();
+  else if (a === 'rename') renameRoom();
+  else if (a === 'renameMe') renameMe();
+  else if (a === 'invite') copyInvite();
+  else if (a === 'add') openRlog();
+  else if (a === 'rfile') $('rfile').click();
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'rQ') { rQ = e.target.value; const p = e.target.selectionStart; renderRoom(); const n = $('rQ'); if (n) { n.focus(); n.setSelectionRange(p, p); } }
+  if (e.target.id === 'r-chars') syncPick();
+  if (e.target.id === 'r-text' && !$('r-chars').value.trim()) { const ns = lineNames(e.target.value); if (ns.length) { $('r-chars').placeholder = '자동: ' + ns.join(', '); } }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'rSel') setRoom(e.target.value);
+  if (e.target.id === 'rChar') { rChar = e.target.value; renderRoom(); }
+  if (e.target.id === 'rPair') { rPair = e.target.value; renderRoom(); }
+});
+$('rfrm').addEventListener('submit', e => { e.preventDefault(); saveRlog(); });
+$('rX').addEventListener('click', () => $('rdlg').close());
+$('rDel').addEventListener('click', delRlog);
+$('rfile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let v = null; try { v = parseThread(await f.text(), f.name); } catch (x) {}
+  if (!v) { toast('타래 백업 파일이 아니에요.'); return; }
+  const tw = v.extra.tweets || [];
+  $('r-text').value = tw.map(x => `${x.n || x.h}: ${x.b}`).join('\n');
+  if (!$('r-chars').value.trim()) $('r-chars').value = [...new Set(tw.map(x => x.n || x.h).filter(Boolean))].join(', ');
+  const t0 = tw[0]?.t && new Date(tw[0].t); if (t0 && !isNaN(t0)) $('r-at').value = `${t0.getFullYear()}-${pad2(t0.getMonth() + 1)}-${pad2(t0.getDate())}T${pad2(t0.getHours())}:${pad2(t0.getMinutes())}`;
+  syncPick(); toast(`트윗 ${tw.length}개를 채웠어요. 장소를 적고 저장해주세요.`);
+});
+function roomJoinFromHash() {
+  const m = location.hash.match(/^#join=([A-Za-z0-9]{8})$/); if (!m) return;
+  const c = m[1].toUpperCase(); history.replaceState(null, '', location.pathname + location.search + '#room');
+  view = 'room'; render();
+  if (fbUser && rUnsubRooms) joinRoom(c); else rPendingJoin = c;
+}
+addEventListener('hashchange', roomJoinFromHash);
+setTimeout(roomJoinFromHash, 0);
 
 function emptyState(title, text, btn) {
   const hasSample = [...items.values()].some(x => x.sample);
@@ -1194,6 +1588,7 @@ async function doAction(a) {
 function addPrimary() {
   if (view === 'chars') return doAction('addChar');
   if (view === 'threads') return $('tfile').click();
+  if (view === 'room') return openRlog();
   if (view === 'sched') return openEditor('event', null, { date: calDay || today(), cat: '이벤트' });
   if (view === 'notes' && ntype === '관계') return addRel();
   if (view === 'notes') return openEditor('note', null, { type: ntype || '약속', date: today(), chars: $('lchar').value ? [$('lchar').value] : [] });
@@ -1407,7 +1802,7 @@ $('imp').addEventListener('change', async e => {
 });
 
 /* routing */
-function route() { const h = location.hash.slice(1); if (h === 'rels') ntype = '관계'; view = h === 'logs' || h === 'rels' ? 'notes' : ['chars', 'notes', 'sched', 'threads'].includes(h) ? h : 'chars'; render(); }
+function route() { const h = location.hash.slice(1); if (h === 'rels') ntype = '관계'; view = h === 'logs' || h === 'rels' ? 'notes' : ['chars', 'notes', 'sched', 'threads', 'room'].includes(h) ? h : /^join=/.test(h) ? 'room' : 'chars'; render(); }
 addEventListener('hashchange', route);
 
 /* markdown export */

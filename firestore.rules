@@ -7,5 +7,38 @@ service cloud.firestore {
       allow create, update: if request.auth != null && request.auth.uid == uid
                             && request.resource.size() < 900 * 1024;
     }
+
+    // 커뮤 방: 초대 코드(방 ID)를 아는 사람만 들어올 수 있고, 방 기록은 멤버만 봐요.
+    function signedIn() { return request.auth != null; }
+    function isMember(rid) {
+      return signedIn() && request.auth.uid in get(/databases/$(database)/documents/rooms/$(rid)).data.members;
+    }
+    function onlyMe(before, after) {
+      // 멤버 목록에서 나 자신만 더하거나 빼고, 닉네임도 내 것만 바꿔요.
+      return after.diff(before).affectedKeys().hasOnly(['members', 'names'])
+        && after.names.diff(before.names).affectedKeys().hasOnly([request.auth.uid])
+        && ((after.members.removeAll(before.members) == [request.auth.uid] && before.members.removeAll(after.members).size() == 0)
+         || (before.members.removeAll(after.members) == [request.auth.uid] && after.members.removeAll(before.members).size() == 0));
+    }
+
+    match /rooms/{rid} {
+      allow get: if signedIn();
+      allow list: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn()
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members == [request.auth.uid]
+        && request.resource.size() < 20 * 1024;
+      allow update: if signedIn() && request.resource.size() < 50 * 1024 && (
+        (request.auth.uid in resource.data.members
+          && request.resource.data.members == resource.data.members
+          && request.resource.data.owner == resource.data.owner)
+        || onlyMe(resource.data, request.resource.data));
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+
+      match /logs/{lid} {
+        allow read, delete: if isMember(rid);
+        allow create, update: if isMember(rid) && request.resource.size() < 200 * 1024;
+      }
+    }
   }
 }
