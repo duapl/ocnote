@@ -1412,11 +1412,22 @@ const okDate = k => !!parseKey(k);
 const evEnd = e => okDate(e.end) && e.end > e.date ? e.end : e.date;
 const evTime = e => { const s = e.time || '', t = e.etime || '', multi = evEnd(e) !== e.date; if (multi) return (s ? s + ' ' : '') + '~ ' + fmtDay(evEnd(e)) + (t ? ' ' + t : ''); return s && t ? `${s} ~ ${t}` : s || (t ? `~ ${t}` : ''); };
 const fmtDay = k => { const d = parseKey(k); return d ? `${d.getMonth() + 1}월 ${d.getDate()}일 (${WD[d.getDay()]})` : ''; };
+const hm = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? [+m[1], +m[2]] : null; };
+const evStartAt = e => { const d = parseKey(e.date), t = hm(e.time); if (t) d.setHours(t[0], t[1]); return d; };
+const evStopAt = e => {
+  const d = parseKey(evEnd(e)), t = hm(e.etime);
+  if (t) d.setHours(t[0], t[1]); else d.setHours(24, 0);
+  const s = evStartAt(e); if (d <= s) d.setDate(d.getDate() + 1);
+  return d;
+};
 function dLabel(e) {
-  const t = today();
-  if (e.date <= t && t <= evEnd(e) && evEnd(e) !== e.date) return '진행 중';
+  const now = new Date(), t = today(), s = evStartAt(e), x = evStopAt(e), timed = !!hm(e.time) || evEnd(e) !== e.date || !!hm(e.etime);
   const n = Math.round((parseKey(e.date) - parseKey(t)) / 864e5);
-  return n === 0 ? 'D-DAY' : n > 0 ? 'D-' + n : 'D+' + (-n);
+  if (!timed) return n === 0 ? 'D-DAY' : n > 0 ? 'D-' + n : 'D+' + (-n);
+  if (now >= s && now < x) return '진행 중';
+  if (now < s) return n === 0 ? (hm(e.time) ? '오늘 ' + e.time : 'D-DAY') : 'D-' + n;
+  const p = Math.round((parseKey(t) - parseKey(keyOf(x)) ) / 864e5);
+  return p <= 0 ? '종료' : 'D+' + Math.max(1, Math.round((parseKey(t) - parseKey(evEnd(e))) / 864e5));
 }
 function evItem(e) {
   const col = evColor(e.cat), cs = [], d = parseKey(e.date), multi = evEnd(e) !== e.date;
