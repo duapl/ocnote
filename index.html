@@ -400,7 +400,7 @@ dialog form{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:c
 .lto{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;color:var(--mute)}
 .lto button{min-height:26px;padding:0 9px;font-size:12.5px;border-radius:999px;background:var(--soft);border:0;font-weight:600}
 .lwait{font-size:13px;font-weight:600;color:light-dark(#9a5b00,#ffc46b);background:light-dark(#fff4e0,#2c2110);border-radius:10px;padding:6px 10px}
-.lcf{display:flex;align-items:center;gap:8px;margin-top:2px}.lcf .link{margin-right:auto}
+.lcf{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}.lcf .link{margin-right:auto}
 button.link{all:unset;cursor:pointer;color:var(--acc);font-size:13.5px;font-weight:600}button.link:hover{text-decoration:underline}
 .lhh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 10px}.lhh h3{font-size:22px}.lhh h3 small{font-size:14px;color:var(--mute);font-weight:500}.lhh .sp{flex:1}
 .lpart{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}.lpart small{color:var(--mute);font-size:13px;font-weight:700;margin-right:4px}
@@ -419,6 +419,7 @@ button.link{all:unset;cursor:pointer;color:var(--acc);font-size:13.5px;font-weig
 .bub{max-width:min(78%,520px);padding:8px 12px 6px;border-radius:16px;background:var(--soft);justify-self:start;display:grid;gap:2px}
 .bub.r{justify-self:end;background:light-dark(#e8ecff,#1d2340)}
 .bub.ctx{opacity:.7;border:1px dashed var(--line)}
+.bact{display:flex;gap:10px;justify-self:end}.bact .link{font-size:12px;color:var(--mute)}
 .bub small{font-size:12px;color:var(--mute);font-weight:600}.bub p{margin:0;overflow-wrap:anywhere}.bub .link{font-size:12px;justify-self:end;color:var(--mute)}
 .rpick button i{font-style:normal;font-size:11px;color:var(--acc);margin-left:2px}
 button.rpair{text-align:left;font-weight:400;min-height:0;width:100%}
@@ -558,7 +559,7 @@ try {
   <form id="rfrm" method="dialog">
     <h2 id="rT" style="font-size:24px;padding:20px 22px 8px"></h2>
     <div id="rB"></div>
-    <div class="dbar"><button type="button" id="rDel" class="ghost danger">삭제</button><span class="sp"></span><button type="button" id="rX">취소</button><button type="submit" class="pri">저장</button></div>
+    <div class="dbar"><button type="button" id="rDel" class="ghost danger">이 기록 삭제</button><span class="sp"></span><button type="button" id="rX">취소</button><button type="submit" class="pri">저장</button></div>
   </form>
 </dialog>
 <dialog id="dlg">
@@ -986,34 +987,35 @@ const ago = at => { const d = new Date(at); if (isNaN(d)) return ''; const m = M
 const toChips = l => (l.to || []).length ? `<span class="lto">→ ${(l.to || []).map(t => `<button type="button" data-rhist="${esc(t)}">${esc(t)}</button>`).join('')}</span>` : '';
 const waiting = c => { const t = c.last?.at || ''; return LOCS().filter(l => l.ch !== c.name && (l.to || []).includes(c.name) && String(l.at) > t).sort(byAt); };
 
-function nowHtml() {
+function nowHtml(skipHist) {
   const cs = charsOf(), q = rQ.trim().toLowerCase();
-  if (!cs.length) return `<div class="empty" style="margin-top:16px"><h2>첫 위치란을 기록해보세요</h2><p>캐릭터가 트위터 위치란에 적은 한마디를 기록하면, 방 친구들 화면에 바로 나타나요. 위치란으로 서로 말을 주고받는 상대를 “대화 상대”로 골라두면 두 캐릭터의 위치란 대화가 차례대로 모이고, 위치란이 바뀔 때마다 변화가 쌓여요.</p><div class="acts"><button class="pri" type="button" data-room="add">+ 위치란 기록</button></div></div>`;
-  if (rChar) return histHtml(rChar);
+  if (!cs.length) return (rlogs.some(l => l.k !== 'loc') ? `<p class="mute" style="margin:16px 0 0">예전 형식(장소별 대화)으로 남긴 기록 ${rlogs.filter(l => l.k !== 'loc').length}개가 숨겨져 있어요. <button type="button" class="sm ghost danger" data-rold>지우기</button></p>` : '') + `<div class="empty" style="margin-top:16px"><h2>첫 위치란을 기록해보세요</h2><p>캐릭터가 트위터 위치란에 적은 한마디를 기록하면, 방 친구들 화면에 바로 나타나요. 위치란으로 서로 말을 주고받는 상대를 “대화 상대”로 골라두면 두 캐릭터의 위치란 대화가 차례대로 모이고, 위치란이 바뀔 때마다 변화가 쌓여요.</p><div class="acts"><button class="pri" type="button" data-room="add">+ 위치란 기록</button></div></div>`;
+  if (rChar && !skipHist) return histHtml(rChar);
+  const oldN = rlogs.filter(l => l.k !== 'loc').length;
   const list = cs.filter(c => !q || [c.name, c.h, c.last.text, ...(c.last.to || [])].join(' ').toLowerCase().includes(q));
-  return `<div class="bar" style="margin:16px 0 14px"><input type="search" id="rQ" placeholder="캐릭터, 위치란 검색" aria-label="위치란 검색" value="${esc(rQ)}"><span class="mute">캐릭터 ${cs.length}명 · 최근에 바뀐 순</span></div>
+  return `<div class="bar" style="margin:16px 0 14px"><input type="search" id="rQ" placeholder="캐릭터, 위치란 검색" aria-label="위치란 검색" value="${esc(rQ)}"><span class="mute">캐릭터 ${cs.length}명 · 최근에 바뀐 순</span>${oldN ? `<button type="button" class="sm ghost danger" data-rold>예전 형식 기록 ${oldN}개 지우기</button>` : ''}</div>
   <div class="lgrid">${list.map(c => { const w = waiting(c);
     return `<article class="lc">
       <div class="lch"><button type="button" class="lnm" data-rhist="${esc(c.name)}"><b>${esc(c.name)}</b>${c.h ? `<small>@${esc(c.h)}</small>` : ''}</button><time title="${esc(fmtAt(c.last.at))}">${esc(ago(c.last.at))}</time></div>
       <p class="lcl"><span aria-hidden="true">📍</span>${esc(c.last.text || '(비어 있음)')}</p>
       ${toChips(c.last)}
       ${w.length ? `<div class="lwait">💬 답할 차례예요 · ${[...new Set(w.map(x => x.ch))].map(esc).join(', ')}</div>` : ''}
-      <div class="lcf"><button type="button" class="link" data-rhist="${esc(c.name)}">변화 기록 ${c.lines.length}</button><button type="button" class="sm" data-rnew="${esc(c.name)}">위치란 바뀜</button></div>
+      <div class="lcf"><button type="button" class="link" data-rhist="${esc(c.name)}">변화 기록 ${c.lines.length}</button><button type="button" class="sm ghost" data-redit="${esc(c.last.id)}">편집</button><button type="button" class="sm" data-rnew="${esc(c.name)}">위치란 바뀜</button></div>
     </article>`; }).join('') || '<p class="mute">검색 결과가 없어요.</p>'}</div>`;
 }
 
 function histHtml(name) {
   const c = charsOf().find(x => x.name === name);
-  if (!c) { rChar = ''; return nowHtml(); }
+  if (!c) return nowHtml(true);
   const partners = pairsOf().filter(p => p.a === name || p.b === name).sort((x, y) => y.last.localeCompare(x.last));
   const lines = [...c.lines].reverse();
   return `<div class="lhist">
-    <div class="lhh"><button type="button" class="sm ghost" data-rback>← 모든 캐릭터</button><h3>${esc(c.name)}${c.h ? ` <small>@${esc(c.h)}</small>` : ''}</h3><span class="sp"></span><button type="button" class="sm pri" data-rnew="${esc(c.name)}">+ 위치란 바뀜</button></div>
+    <div class="lhh"><button type="button" class="sm ghost" data-rback>← 모든 캐릭터</button><h3>${esc(c.name)}${c.h ? ` <small>@${esc(c.h)}</small>` : ''}</h3><span class="sp"></span><button type="button" class="sm ghost" data-rren="${esc(c.name)}">이름 고치기</button><button type="button" class="sm ghost danger" data-rdelall="${esc(c.name)}">이 캐릭터 지우기</button><button type="button" class="sm pri" data-rnew="${esc(c.name)}">+ 위치란 바뀜</button></div>
     ${partners.length ? `<div class="lpart"><small>위치란으로 대화한 상대</small>${partners.map(p => { const o = p.a === name ? p.b : p.a; return `<button type="button" data-rpair="${esc(p.k)}">${esc(o)} <b>${p.logs.length}</b></button>`; }).join('')}</div>` : ''}
     <ol class="ltl">${lines.map((l, i) => `<li${i === 0 ? ' class="cur"' : ''}>
       <div class="ltt"><time>${esc(fmtAt(l.at))}</time>${i === 0 ? '<span class="lnow">지금</span>' : ''}</div>
       <p class="lcl"><span aria-hidden="true">📍</span>${esc(l.text || '(비어 있음)')}</p>
-      <div class="ltf">${toChips(l)}<small>${esc(l.byName || '')}${l.ebName && l.ebName !== l.byName ? ` · ${esc(l.ebName)} 수정` : ''}</small><button type="button" class="sm ghost" data-redit="${esc(l.id)}">편집</button></div>
+      <div class="ltf">${toChips(l)}<small>${esc(l.byName || '')}${l.ebName && l.ebName !== l.byName ? ` · ${esc(l.ebName)} 수정` : ''}</small><button type="button" class="sm ghost" data-redit="${esc(l.id)}">편집</button><button type="button" class="sm ghost danger" data-rdel="${esc(l.id)}">삭제</button></div>
     </li>`).join('')}</ol></div>`;
 }
 
@@ -1027,7 +1029,7 @@ function talkHtml() {
   const all2 = LOCS(), lines = new Map(p.logs.map(l => [l.id, l]));
   for (const l of p.logs) { const o = l.ch === p.a ? p.b : p.a; const ctx = all2.filter(x => x.ch === o && byAt(x, l) < 0).sort(byAt).pop(); if (ctx) lines.set(ctx.id, ctx); }
   const conv = [...lines.values()].sort(byAt).map(l => { const d = String(l.at || '').slice(0, 10), dh = d !== lastDay ? `<div class="bday">${esc(d ? fmtDay(d) : '')}</div>` : ''; lastDay = d;
-    return dh + `<div class="bub ${l.ch === p.a ? 'l' : 'r'}${(l.to || []).includes(l.ch === p.a ? p.b : p.a) ? '' : ' ctx'}" ${(l.to || []).includes(l.ch === p.a ? p.b : p.a) ? '' : 'title="상대가 이 위치란에 답했어요"'}><small>${esc(l.ch)} · ${esc(fmtAt(l.at).replace(/^.* (\d\d:\d\d)$/, '$1'))}</small><p>📍 ${esc(l.text || '')}</p><button type="button" class="link" data-redit="${esc(l.id)}">편집</button></div>`; }).join('');
+    return dh + `<div class="bub ${l.ch === p.a ? 'l' : 'r'}${(l.to || []).includes(l.ch === p.a ? p.b : p.a) ? '' : ' ctx'}" ${(l.to || []).includes(l.ch === p.a ? p.b : p.a) ? '' : 'title="상대가 이 위치란에 답했어요"'}><small>${esc(l.ch)} · ${esc(fmtAt(l.at).replace(/^.* (\d\d:\d\d)$/, '$1'))}</small><p>📍 ${esc(l.text || '')}</p><span class="bact"><button type="button" class="link" data-redit="${esc(l.id)}">편집</button><button type="button" class="link" data-rdel="${esc(l.id)}">삭제</button></span></div>`; }).join('');
   return `<div class="rgrid">${list}<div class="conv"><div class="convh"><b>${esc(p.a)}</b> ↔ <b>${esc(p.b)}</b><span class="mute"> · ${p.logs.length}번 주고받음</span><span class="sp"></span><button type="button" class="sm" data-rnew="${esc(p.a)}" data-rto="${esc(p.b)}">+ ${esc(p.a)}</button><button type="button" class="sm" data-rnew="${esc(p.b)}" data-rto="${esc(p.a)}">+ ${esc(p.b)}</button></div>${conv}</div></div>`;
 }
 
@@ -1096,16 +1098,40 @@ async function saveRlog() {
   try { await fb.F.setDoc(ref, o, { merge: true }); if (!old) toast(`${ch}의 위치란을 기록했어요.${to.length ? ' → ' + to.join(', ') : ''}`); }
   catch (e) { console.error(e); toast('저장하지 못했어요. 인터넷 연결을 확인해주세요.'); }
 }
-async function delRlog() {
-  const r = curRoom(), l = rlogs.find(x => x.id === rEd?.id); if (!r || !l) return;
-  if (!confirm('이 위치란 기록을 지울까요? 방 친구들 화면에서도 지워져요.')) return;
-  $('rdlg').close();
-  try { await fb.F.deleteDoc(fb.F.doc(fb.db, 'rooms', r.id, 'logs', l.id)); toast('지웠어요.'); } catch (e) { toast('지우지 못했어요.'); }
+async function delLines(ids, msg) {
+  const r = curRoom(); if (!r) return;
+  const gone = rlogs.filter(x => ids.includes(x.id)); if (!gone.length) return;
+  const ref = id => fb.F.doc(fb.db, 'rooms', r.id, 'logs', id);
+  try {
+    for (const l of gone) await fb.F.deleteDoc(ref(l.id));
+    toast(msg || '지웠어요. 방 친구들 화면에서도 지워져요.', async () => { for (const { id, ...d } of gone) await fb.F.setDoc(ref(id), d); });
+  } catch (e) { console.error(e); toast('지우지 못했어요. 인터넷 연결을 확인해주세요.'); }
+}
+async function delRlog() { const id = rEd?.id; if (!id) return; $('rdlg').close(); await delLines([id]); }
+async function renameChar(name) {
+  const r = curRoom(); if (!r) return;
+  const n = prompt(`‘${name}’의 이름을 고쳐주세요. 이 이름이 들어간 기록이 모두 바뀌어요.`, name); if (n === null) return;
+  const to = n.trim().slice(0, 30); if (!to || to === name) return;
+  const ref = id => fb.F.doc(fb.db, 'rooms', r.id, 'logs', id);
+  const hit = LOCS().filter(l => l.ch === name || (l.to || []).includes(name));
+  try {
+    for (const l of hit) await fb.F.setDoc(ref(l.id), { ch: l.ch === name ? to : l.ch, to: [...new Set((l.to || []).map(t => t === name ? to : t))].filter(t => t !== (l.ch === name ? to : l.ch)) }, { merge: true });
+    rChar = to; renderRoom(); toast(`‘${name}’을(를) ‘${to}’(으)로 고쳤어요.`);
+  } catch (e) { console.error(e); toast('이름을 고치지 못했어요.'); }
+}
+async function delChar(name) {
+  const own = LOCS().filter(l => l.ch === name);
+  if (!confirm(`‘${name}’의 위치란 기록 ${own.length}개를 모두 지울까요? 다른 캐릭터 기록에 적힌 대화 상대 이름은 그대로 남아요.`)) return;
+  rChar = ''; await delLines(own.map(l => l.id), `‘${name}’의 기록 ${own.length}개를 지웠어요.`);
 }
 
 /* ----- 이벤트 ----- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-room],[data-rtab],[data-rhist],[data-rnew],[data-redit],[data-rpk],[data-rto2],[data-rpair],[data-rback]'); if (!t) return;
+  const t = e.target.closest('[data-room],[data-rtab],[data-rhist],[data-rnew],[data-redit],[data-rpk],[data-rto2],[data-rpair],[data-rback],[data-rdel],[data-rren],[data-rdelall],[data-rold]'); if (!t) return;
+  if (t.dataset.rdel) { delLines([t.dataset.rdel]); return; }
+  if (t.dataset.rren) { renameChar(t.dataset.rren); return; }
+  if (t.dataset.rdelall) { delChar(t.dataset.rdelall); return; }
+  if (t.dataset.rold !== undefined) { const old = rlogs.filter(l => l.k !== 'loc'); if (confirm(`예전 형식 기록 ${old.length}개를 지울까요?`)) delLines(old.map(l => l.id), `예전 형식 기록 ${old.length}개를 지웠어요.`); return; }
   if (t.dataset.rpk) { $('r-ch').value = t.dataset.rpk; $('r-h').value = knownNames().get(t.dataset.rpk) || ''; syncPick(); $('r-text').focus(); return; }
   if (t.dataset.rto2) { const n = t.dataset.rto2; rEd.to.has(n) ? rEd.to.delete(n) : rEd.to.add(n); syncPick(); return; }
   if (t.dataset.rtab) { rTab = t.dataset.rtab; rChar = ''; renderRoom(); return; }
