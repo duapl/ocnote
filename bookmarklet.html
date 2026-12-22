@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>트위터 타래 저장 버튼 · 자캐 노트</title>
+<title>트위터 버튼 · 자캐 노트</title>
 <style>
 :root{color-scheme:light}
 body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f6f7f9;color:#111;margin:0;line-height:1.6}
@@ -23,7 +23,36 @@ a{color:#3d5af1}
 <body>
 <main>
   <p><a href="./">← 자캐 노트로 돌아가기</a></p>
-  <h1>트위터 타래 저장 버튼</h1>
+  <h1>트위터 버튼 두 개</h1>
+  <p class="mute">즐겨찾기 막대에 놓고 트위터(X)에서 누르는 버튼이에요. 필요한 것만 설치해도 돼요. 컴퓨터 브라우저(크롬, 엣지, 웨일 등)에서 써 주세요.</p>
+  <nav class="row" style="margin:12px 0 4px"><a href="#loc">📍 위치란 가져오기</a><a href="#grab">🧵 타래 저장</a></nav>
+
+  <h2 id="loc" style="font-size:22px;margin-top:30px">📍 위치란 가져오기</h2>
+  <p class="mute">캐릭터 프로필을 보다가 누르면, 자캐 노트 <b>커뮤 방</b>에 이름·@아이디·위치란이 채워진 기록 창이 열려요. 저장만 누르면 끝이에요.</p>
+  <div class="card">
+    <h2 style="margin-top:0">설치하기 (처음 한 번만)</h2>
+    <p style="margin:0">아래 버튼을 즐겨찾기 막대로 끌어다 놓아요.</p>
+    <div class="row" style="margin-top:12px">
+      <a class="bm" id="bm2" href="#" aria-disabled="true" title="즐겨찾기 막대로 끌어다 놓으세요">위치란 가져오기</a>
+      <span class="mute" id="bmMsg2">준비 중…</span>
+    </div>
+    <details style="margin-top:14px">
+      <summary>끌어다 놓기가 안 되면</summary>
+      <p>아무 페이지나 즐겨찾기에 추가하고 편집해서, 이름은 “위치란 가져오기”, 주소(URL) 칸에는 아래 코드를 붙여넣어요.</p>
+      <button type="button" id="copy2">코드 복사</button>
+      <textarea id="code2" readonly aria-label="위치란 북마클릿 코드"></textarea>
+    </details>
+    <h2>쓰는 법</h2>
+    <ol>
+      <li>자캐 노트에 로그인하고 커뮤 방에 들어가 있어야 해요.</li>
+      <li>트위터에서 캐릭터 프로필(이름 아래 위치란이 보이는 화면)을 열어요.</li>
+      <li><b>위치란 가져오기</b>를 누르면 자캐 노트가 새 탭으로 열리고 기록 창이 채워져 있어요.</li>
+      <li>대화 상대를 확인하고 <b>저장</b>!</li>
+    </ol>
+    <p class="mute" style="margin-bottom:0">같은 @아이디로 기록한 적이 있으면 그때 쓴 캐릭터 이름으로 맞춰 줘요. 위치란이 지난번과 똑같으면 새로 기록하지 않고 알려줘요. 위치란에 @아이디가 있으면 그 캐릭터를 대화 상대로 골라 둬요.</p>
+  </div>
+
+  <h2 id="grab" style="font-size:22px;margin-top:40px">🧵 타래 저장</h2>
   <p class="mute">트위터(X)에서 대화를 열고 이 버튼을 누르면, 스크롤하는 동안 나오는 트윗을 모아 두었다가 고른 것만 HTML 파일로 저장해요. 긴 타래도 끝까지 내리면 다 담겨요. 컴퓨터 브라우저(Chrome, Edge, Safari, Firefox)용이에요.</p>
 
   <div class="card">
@@ -72,6 +101,20 @@ a{color:#3d5af1}
   </div>
 </main>
 <script>
+const APP = new URL('./', location.href).href;
+fetch('loc.js', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(src => {
+  const url = 'javascript:' + encodeURIComponent(src.replace(/^\/\*[\s\S]*?\*\/\s*/, '').replace('__APP__', APP).trim());
+  const a = document.getElementById('bm2');
+  a.href = url; a.setAttribute('aria-disabled', 'false');
+  a.addEventListener('click', e => { e.preventDefault(); alert('여기서 누르는 게 아니라, 즐겨찾기 막대로 끌어다 놓아 주세요. 그다음 트위터 프로필에서 눌러요.'); });
+  document.getElementById('bmMsg2').textContent = '← 즐겨찾기 막대로 끌어다 놓기';
+  document.getElementById('code2').value = url;
+}).catch(() => { document.getElementById('bmMsg2').textContent = '버튼을 불러오지 못했어요. 새로고침해 주세요.'; });
+document.getElementById('copy2').onclick = async () => {
+  const t = document.getElementById('code2');
+  try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand('copy'); }
+  document.getElementById('copy2').textContent = '복사했어요';
+};
 fetch('grab.js', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(src => {
   const url = 'javascript:' + encodeURIComponent(src.replace(/^\/\*[\s\S]*?\*\/\s*/, '').trim());
   const a = document.getElementById('bm');
