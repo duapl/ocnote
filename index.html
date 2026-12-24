@@ -1471,7 +1471,7 @@ function draw() {
   const ring = center ? nodes.filter(n => n.id !== center) : nodes;
   if (center) pos.set(center, [cx, cy]);
   const arcA = (() => { const S = 720, cum = [0]; for (let k = 1; k <= S; k++) { const a0 = -Math.PI / 2 + (k - 1) * 2 * Math.PI / S, a1 = a0 + 2 * Math.PI / S; cum.push(cum[k - 1] + Math.hypot(Rx * (Math.cos(a1) - Math.cos(a0)), Ry * (Math.sin(a1) - Math.sin(a0)))); } const L = cum[S]; return i => { const t = i * L / Math.max(ring.length, 1); let k = 0; while (k < S && cum[k + 1] < t) k++; return -Math.PI / 2 + k * 2 * Math.PI / S; }; })();
-  ring.forEach((n, i) => { const a = arcA(i); pos.set(n.id, ring.length === 1 && !center ? [cx, cy] : [cx + Rx * Math.cos(a), cy + Ry * Math.sin(a)]); });
+  ring.forEach((n, i) => { const a = center && ring.length === 2 ? [-5 * Math.PI / 6, -Math.PI / 6][i] : arcA(i); pos.set(n.id, ring.length === 1 && !center ? [cx, cy] : [cx + Rx * Math.cos(a), cy + Ry * Math.sin(a)]); });
   const shown = allRels.filter(r => pos.has(r.from) && pos.has(r.to));
   const nr = W < 480 ? 20 : 26;
   const grp = new Map(); shown.forEach(r => { const k = [r.from, r.to].sort().join('|'); grp.has(k) || grp.set(k, []); grp.get(k).push(r); });
@@ -1479,13 +1479,19 @@ function draw() {
   const tw = t => mc.measureText(t).width;
   const zone = new Map(nodes.map(n => { const [x, y] = pos.get(n.id), r = n.id === center ? nr + 8 : nr, w = tw(n.name) / 2 + 10; return [n.id, { x, y, r, nb: [x - w, y + r + 2, x + w, y + r + 29] }]; }));
   const inZ = (z, px, py) => Math.hypot(px - z.x, py - z.y) < z.r + 5 || (px > z.nb[0] && px < z.nb[2] && py > z.nb[1] && py < z.nb[3]);
-  const boxes = [...zone.values()].map(z => [z.x - z.r - 4, z.y - z.r - 4, z.x + z.r + 4, z.nb[3]]);
+  const boxes = [...zone.values()].map(z => [Math.min(z.x - z.r - 12, z.nb[0]), z.y - z.r - 12, Math.max(z.x + z.r + 12, z.nb[2]), z.nb[3] + 6]);
   const hit = b => boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
   const edges = shown.map(r => {
     const [x1, y1] = pos.get(r.from), [x2, y2] = pos.get(r.to);
     const g = grp.get([r.from, r.to].sort().join('|')), k = g.indexOf(r), n = g.length;
     const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
     let bend = n === 1 ? 16 : (k - (n - 1) / 2) * 90; if (r.from > r.to) bend = -bend;
+    /* 다른 캐릭터(사진·이름)를 관통하면 그 캐릭터를 피해 돌아가도록 휘게 */
+    const others = [...zone.entries()].filter(([id]) => id !== r.from && id !== r.to).map(e => e[1]);
+    const crosses = bd => { const ox = (x1 + x2) / 2 - dy / len * bd, oy = (y1 + y2) / 2 + dx / len * bd;
+      for (let t = .06; t < .95; t += .02) { const px = (1 - t) ** 2 * x1 + 2 * t * (1 - t) * ox + t ** 2 * x2, py = (1 - t) ** 2 * y1 + 2 * t * (1 - t) * oy + t ** 2 * y2; if (others.some(z => Math.hypot(px - z.x, py - z.y) < z.r + 30 || (px > z.nb[0] - 8 && px < z.nb[2] + 8 && py > z.nb[1] && py < z.nb[3] + 6))) return true; }
+      return false; };
+    if (others.length && crosses(bend)) { const s0 = bend < 0 ? -1 : 1; for (const d of [40, 70, 100, 140, 190, 250, 320]) { if (!crosses(bend + s0 * d)) { bend += s0 * d; break; } if (!crosses(bend - s0 * d)) { bend -= s0 * d; break; } } }
     const qx = (x1 + x2) / 2 - dy / len * bend, qy = (y1 + y2) / 2 + dx / len * bend;
     const B = t => [(1 - t) ** 2 * x1 + 2 * t * (1 - t) * qx + t ** 2 * x2, (1 - t) ** 2 * y1 + 2 * t * (1 - t) * qy + t ** 2 * y2];
     const za = zone.get(r.from), zb = zone.get(r.to); let ta = 0, tb = 1;
